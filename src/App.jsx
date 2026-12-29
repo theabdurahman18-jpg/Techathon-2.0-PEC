@@ -1,0 +1,135 @@
+import { useCallback, useEffect, useState } from 'react';
+import { DOMAINS, NAV_ITEMS } from './config/content';
+import { CinematicIntro } from './components/CinematicIntro';
+import { CinemaNavbar } from './components/CinemaNavbar';
+import { CinemaHero } from './components/CinemaHero';
+import { SponsorMarquee } from './components/SponsorMarquee';
+import { StorySection } from './components/StorySection';
+import { VideoTheaterSection } from './components/VideoTheaterSection';
+import { LegacySection } from './components/LegacySection';
+import { MissionCardsSection } from './components/MissionCardsSection';
+import { MissionJourneySection } from './components/MissionJourneySection';
+import { PrizesGuildSection } from './components/PrizesGuildSection';
+import { RegisterFooterSection } from './components/RegisterFooterSection';
+import { ScrollWindowHUD } from './components/ScrollWindowHUD';
+import { ScrollMotionLayer } from './components/ScrollMotionLayer';
+import { MobileActionBar } from './components/MobileActionBar';
+
+export default function App() {
+  const [showIntro, setShowIntro] = useState(() => {
+    try {
+      return sessionStorage.getItem('konoha_battle_intro_v3') !== '1';
+    } catch {
+      return false;
+    }
+  });
+  const [activeId, setActiveId] = useState('home');
+  const [registerTab, setRegisterTab] = useState('qr');
+  const [passDomain, setPassDomain] = useState(DOMAINS[0].title);
+
+  useEffect(() => {
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = window.requestAnimationFrame(() => {
+        let bestId = NAV_ITEMS[0].id;
+        let bestDist = Infinity;
+        for (const item of NAV_ITEMS) {
+          const el = document.getElementById(item.id);
+          if (!el) continue;
+          const dist = Math.abs(el.getBoundingClientRect().top - 140);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestId = item.id;
+          }
+        }
+        setActiveId(bestId);
+        raf = 0;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  const handleNavigate = useCallback((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (NAV_ITEMS.some((n) => n.id === id)) setActiveId(id);
+    }
+  }, []);
+
+  const handleSelectDomain = useCallback(
+    (domainTitle) => {
+      setPassDomain(domainTitle);
+      setRegisterTab('pass');
+      handleNavigate('register');
+    },
+    [handleNavigate]
+  );
+
+  // Guarantee body scroll is unlocked whenever intro is not showing
+  useEffect(() => {
+    if (!showIntro) {
+      document.body.style.overflow = '';
+    }
+  }, [showIntro]);
+
+  return (
+    <div className="bg-tech-cosmos relative min-h-screen w-full overflow-x-clip text-rice">
+      {/* Persistent lighter Hidden Leaf Village backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center opacity-50"
+        style={{ backgroundImage: "url('/assets/bg-konoha-village.jpg')" }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 80% 55% at 50% 15%, rgba(255,159,28,0.14), transparent 65%), linear-gradient(180deg, rgba(34,22,24,0.46) 0%, rgba(30,22,24,0.56) 55%, rgba(24,36,32,0.62) 100%)',
+        }}
+      />
+      <ScrollMotionLayer />
+      {showIntro && <CinematicIntro onComplete={() => setShowIntro(false)} />}
+
+      <CinemaNavbar
+        activeId={activeId}
+        onNavigate={handleNavigate}
+        onReplayIntro={() => setShowIntro(true)}
+      />
+
+      <main className="relative z-10">
+        <CinemaHero
+          onRegister={() => {
+            setRegisterTab('qr');
+            handleNavigate('register');
+          }}
+          onWatchReel={() => handleNavigate('cinema')}
+        />
+        <SponsorMarquee />
+        <StorySection />
+        <VideoTheaterSection />
+        <LegacySection />
+        <MissionCardsSection onSelectDomain={handleSelectDomain} />
+        <MissionJourneySection />
+        <PrizesGuildSection />
+        <RegisterFooterSection
+          activeTab={registerTab}
+          setActiveTab={setRegisterTab}
+          passDomain={passDomain}
+          setPassDomain={setPassDomain}
+          onNavigate={handleNavigate}
+        />
+      </main>
+
+      <ScrollWindowHUD activeId={activeId} onNavigate={handleNavigate} />
+      <MobileActionBar onNavigate={handleNavigate} />
+    </div>
+  );
+}

@@ -1,0 +1,383 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Oswald', Impact, sans-serif;
+  --font-body: 'Outfit', system-ui, sans-serif;
+  --font-kanji: 'Noto Serif JP', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --tracking-display: 0.055em;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #140e10;
+    color: #f8f3ea;
+    font-family: var(--font-body);
+    overflow-x: clip;
+    overflow-y: auto;
+    height: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #ea580c #1a1114;
+    cursor: url('/assets/kunai-cursor.png') 3 3, auto;
+  }
+
+  a,
+  button,
+  [role='button'],
+  select,
+  summary,
+  input[type='submit'],
+  input[type='button'],
+  label[for] {
+    cursor: url('/assets/kunai-cursor.png') 3 3, pointer;
+  }
+
+  input[type='text'],
+  input[type='email'],
+  input[type='tel'],
+  textarea {
+    cursor: text;
+  }
+
+  body {
+    overflow-x: clip;
+    overflow-y: auto;
+    min-height: 100%;
+    height: auto;
+    background:
+      radial-gradient(ellipse 80% 50% at 15% 10%, rgba(234, 88, 12, 0.16), transparent 60%),
+      radial-gradient(ellipse 70% 55% at 85% 25%, rgba(200, 45, 45, 0.18), transparent 62%),
+      radial-gradient(ellipse 75% 55% at 50% 85%, rgba(31, 122, 91, 0.18), transparent 65%),
+      linear-gradient(155deg, #140e10 0%, #1e1317 38%, #1a1612 68%, #12211c 100%);
+    background-attachment: fixed;
+    -webkit-tap-highlight-color: rgba(245, 158, 11, 0.25);
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid #f59e0b;
+    outline-offset: 2px;
+  }
+}
+
+/* Modern styled custom scrollbar (Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, #140e10 0%, #1d1216 50%, #111f1a 100%);
+  border-left: 1px solid rgba(245, 158, 11, 0.12);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #f59e0b 0%, #ea580c 52%, #b91c1c 100%);
+  border-radius: 999px;
+  border: 2px solid #171012;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #fbbf24 0%, #f97316 50%, #dc2626 100%);
+}
+
+.font-display-cfg {
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-display);
+}
+.font-kanji-cfg {
+  font-family: var(--font-kanji);
+}
+.font-mono-cfg {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Animated Hidden Leaf Twilight gradient layer */
+@keyframes cosmos-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.bg-tech-cosmos {
+  background: linear-gradient(
+    130deg,
+    #2c1e20 0%,
+    #3b2628 25%,
+    #442d22 50%,
+    #243d34 75%,
+    #2e2124 100%
+  );
+  background-size: 260% 260%;
+  animation: cosmos-shift 24s ease-in-out infinite;
+}
+
+/* Lighter warm Konoha section gradient bands letting the Hidden Leaf Village show through */
+.section-band-navy {
+  background:
+    radial-gradient(ellipse 65% 55% at 12% 20%, rgba(234, 88, 12, 0.16), transparent 62%),
+    radial-gradient(ellipse 60% 50% at 88% 80%, rgba(200, 45, 45, 0.14), transparent 60%),
+    linear-gradient(180deg, rgba(36, 23, 27, 0.62) 0%, rgba(44, 28, 30, 0.64) 55%, rgba(38, 29, 24, 0.62) 100%);
+}
+
+.section-band-purple {
+  background:
+    radial-gradient(ellipse 65% 55% at 82% 18%, rgba(245, 158, 11, 0.16), transparent 62%),
+    radial-gradient(ellipse 55% 55% at 18% 82%, rgba(31, 122, 91, 0.18), transparent 62%),
+    linear-gradient(180deg, rgba(40, 26, 29, 0.62) 0%, rgba(30, 38, 34, 0.64) 55%, rgba(38, 25, 28, 0.62) 100%);
+}
+
+.section-band-sapphire {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(245, 158, 11, 0.16), transparent 62%),
+    radial-gradient(ellipse 55% 55% at 90% 90%, rgba(31, 122, 91, 0.2), transparent 60%),
+    linear-gradient(180deg, rgba(32, 36, 32, 0.64) 0%, rgba(42, 25, 29, 0.66) 100%);
+}
+
+/* Subtle diagonal architectural tatami/lattice sheen (zero network bytes) */
+.film-grain {
+  background-image:
+    linear-gradient(rgba(245, 158, 11, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 158, 11, 0.04) 1px, transparent 1px),
+    radial-gradient(circle at 20% 20%, rgba(234, 88, 12, 0.08), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(31, 122, 91, 0.1), transparent 45%);
+  background-size: 56px 56px, 56px 56px, 100% 100%, 100% 100%;
+}
+
+/* Soft ambient floating glow orb */
+@keyframes orb-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(18px, -16px, 0) scale(1.06); }
+}
+.animate-orb-drift {
+  animation: orb-drift 14s ease-in-out infinite;
+}
+
+/* Dramatic angled cinema card bevel */
+.cinema-cut {
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+}
+
+/* Radiant molten gold-crimson CTA button */
+.btn-flare {
+  background: linear-gradient(105deg, #f59e0b 0%, #ea580c 52%, #b91c1c 100%);
+  background-size: 165% 100%;
+  color: #140e10;
+  box-shadow: 0 10px 30px rgba(234, 88, 12, 0.35), 0 0 22px rgba(245, 158, 11, 0.16);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms ease, background-position 320ms ease;
+}
+.btn-flare:hover {
+  transform: translateY(-2px) scale(1.02);
+  background-position: 100% 0;
+  box-shadow: 0 14px 40px rgba(245, 158, 11, 0.5), 0 0 28px rgba(220, 38, 38, 0.28);
+}
+.btn-flare:active {
+  transform: scale(0.97);
+}
+
+/* Glass obsidian-amber surface with luminous hover border */
+.glass-cinema {
+  background: linear-gradient(155deg, rgba(44, 27, 32, 0.72) 0%, rgba(24, 16, 19, 0.88) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.22);
+  box-shadow: 0 16px 42px rgba(10, 4, 6, 0.48);
+  backdrop-filter: blur(14px);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+.glass-cinema:hover {
+  border-color: rgba(245, 158, 11, 0.52);
+  box-shadow: 0 20px 48px rgba(10, 4, 6, 0.6), 0 0 24px rgba(234, 88, 12, 0.18);
+}
+
+/* Coming Soon badge pill */
+.coming-soon-pill {
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.16), rgba(31, 122, 91, 0.2));
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  color: #fde68a;
+}
+
+/* Glowing chakra text shadow */
+.glow-title {
+  text-shadow: 0 8px 38px rgba(234, 88, 12, 0.36), 0 0 60px rgba(220, 38, 38, 0.2);
+}
+
+/* Outlined cinema title text */
+.stroke-display {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(248, 243, 234, 0.25);
+}
+
+/* Dual-direction smooth infinite marquees */
+@keyframes marquee-left {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes marquee-right {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+.ticker-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 32s linear infinite;
+}
+.ticker-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 38s linear infinite;
+}
+.ticker-pause:hover .ticker-left,
+.ticker-pause:hover .ticker-right {
+  animation-play-state: paused;
+}
+
+/* Cinematic intro door wipe */
+@keyframes gate-left-open {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-105%, 0, 0); }
+}
+@keyframes gate-right-open {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(105%, 0, 0); }
+}
+@keyframes spin-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes spin-ccw {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+@keyframes moon-rise {
+  from { transform: translate3d(0, 40px, 0) scale(0.92); opacity: 0; }
+  to { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+@keyframes pulse-beacon {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(2.1); opacity: 0; }
+}
+@keyframes sheet-rise {
+  from { opacity: 0; transform: translate3d(0, 30px, 0) scale(0.98); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.gate-left-exit { animation: gate-left-open 780ms cubic-bezier(0.77, 0, 0.175, 1) forwards; }
+.gate-right-exit { animation: gate-right-open 780ms cubic-bezier(0.77, 0, 0.175, 1) forwards; }
+.animate-spin-cw { animation: spin-cw 34s linear infinite; }
+.animate-spin-ccw { animation: spin-ccw 46s linear infinite; }
+.animate-moon-rise { animation: moon-rise 1100ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+.animate-pulse-beacon { animation: pulse-beacon 1.9s cubic-bezier(0, 0, 0.2, 1) infinite; }
+.animate-sheet-rise { animation: sheet-rise 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Naruto-inspired Rasengan energy sphere scroll button */
+@keyframes rasengan-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes rasengan-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.55; }
+  50% { transform: scale(1.28); opacity: 0.15; }
+}
+.animate-rasengan-spin { animation: rasengan-spin 2.8s linear infinite; }
+.animate-rasengan-pulse { animation: rasengan-pulse 2.2s ease-in-out infinite; }
+
+/* Cinematic Rasengan burst flash when clicking ENTER THE VILLAGE */
+@keyframes rasengan-burst {
+  0% { transform: scale(0.25); opacity: 0; }
+  35% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(4.8); opacity: 0; }
+}
+@keyframes chakra-shockwave {
+  0% { transform: scale(0.2); opacity: 0.9; }
+  100% { transform: scale(6.5); opacity: 0; }
+}
+.animate-rasengan-burst { animation: rasengan-burst 920ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.animate-chakra-shockwave { animation: chakra-shockwave 960ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* Naruto vs Sasuke battle clash animations */
+@keyframes naruto-dash {
+  0% { transform: translate3d(-70vw, 24px, 0) scale(0.88); opacity: 0; }
+  45% { opacity: 1; }
+  100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+}
+@keyframes sasuke-dash {
+  0% { transform: translate3d(70vw, -24px, 0) scale(0.88); opacity: 0; }
+  45% { opacity: 1; }
+  100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+}
+@keyframes battle-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  15% { transform: translate3d(-6px, 4px, 0); }
+  30% { transform: translate3d(6px, -4px, 0); }
+  45% { transform: translate3d(-4px, -3px, 0); }
+  60% { transform: translate3d(4px, 3px, 0); }
+  75% { transform: translate3d(-2px, 2px, 0); }
+}
+@keyframes clash-flash {
+  0% { transform: scale(0.2); opacity: 0; }
+  35% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(1.9); opacity: 0.35; }
+}
+.animate-naruto-dash { animation: naruto-dash 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.animate-sasuke-dash { animation: sasuke-dash 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.animate-battle-shake { animation: battle-shake 420ms ease-in-out 2; }
+.animate-clash-flash { animation: clash-flash 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+/* Hide native browser muted/sound-off icon on the Prathyusha College campus video */
+.campus-video-no-mute::-webkit-media-controls-mute-button,
+.campus-video-no-mute::-webkit-media-controls-volume-control-container,
+.campus-video-no-mute::-webkit-media-controls-volume-slider-container,
+.campus-video-no-mute::-webkit-media-controls-volume-slider {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+}
+
+/* Scroll-triggered cinematic reveal */
+.scene-reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.985);
+  transition: opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.scene-reveal.in-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Smooth accordion */
+.acc-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.acc-grid[data-open='true'] { grid-template-rows: 1fr; }
+.acc-inner { overflow: hidden; }
+
+.vertical-kanji {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bg-tech-cosmos, .animate-orb-drift, .ticker-left, .ticker-right, .animate-spin-cw, .animate-spin-ccw, .animate-float-slow, .animate-pulse-beacon, .animate-rasengan-spin, .animate-rasengan-pulse, .animate-rasengan-burst, .animate-chakra-shockwave {
+    animation: none !important;
+  }
+  .scene-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .acc-grid { transition: none !important; }
+}
