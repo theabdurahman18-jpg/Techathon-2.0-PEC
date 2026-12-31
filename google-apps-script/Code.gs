@@ -339,22 +339,14 @@ function doPost(e) {
 
 function getDomainAbbreviation(domain) {
   var d = normalizeText(domain);
-  if (!d) return 'GEN';
   if (d.indexOf('artificial intelligence') !== -1 || d === 'ai') return 'AI';
   if (d.indexOf('ar / vr') !== -1 || d.indexOf('ar/vr') !== -1 || d === 'arvr') return 'ARVR';
   if (d.indexOf('sustainab') !== -1) return 'SB';
   if (d.indexOf('fintech') !== -1 || d.indexOf('fin-tech') !== -1) return 'FT';
   if (d.indexOf('open innovation') !== -1) return 'OI';
-  if (d.indexOf('cyber') !== -1) return 'CS';
-  if (d.indexOf('iot') !== -1 || d.indexOf('internet of things') !== -1) return 'IOT';
-  if (d.indexOf('blockchain') !== -1 || d.indexOf('web3') !== -1) return 'BC';
   if (d.indexOf('health') !== -1) return 'HC';
 
-  var words = d.replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(Boolean);
-  if (words.length >= 2) {
-    return (words[0].charAt(0) + words[1].charAt(0)).toUpperCase();
-  }
-  return d.replace(/[^a-z0-9]/g, '').slice(0, 3).toUpperCase() || 'GEN';
+  throw new Error('Unrecognized domain for Team Code generation: "' + String(domain || '') + '"');
 }
 
 function getOrAssignTeamCode(sheet, rowIndex, domain) {
