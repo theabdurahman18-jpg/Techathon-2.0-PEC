@@ -357,6 +357,15 @@ export function RegisterFooterSection({
                       loading="lazy"
                       className="mx-auto h-48 w-48 rounded-lg object-contain"
                     />
+                    <a
+                      href={EVENT_INFO.googleFormUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-flare mt-4 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full px-5 text-xs font-extrabold uppercase tracking-[0.14em]"
+                    >
+                      <Flame className="h-4 w-4" aria-hidden="true" />
+                      <span>Register Now</span>
+                    </a>
                   </div>
                 </div>
               </div>
