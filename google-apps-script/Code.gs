@@ -411,6 +411,10 @@ function getOrAssignTeamCode(sheet, rowIndex, domain) {
   }
 }
 
+function resetTeamCodeSequence() {
+  PropertiesService.getScriptProperties().setProperty('LAST_TEAM_CODE_SEQ', '0');
+}
+
 /**
  * Automatic Confirmation Email on Google Form Submit
  *
