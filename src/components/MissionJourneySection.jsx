@@ -7,7 +7,7 @@ export function MissionJourneySection() {
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="mb-10 text-center">
           <span className="font-mono-cfg text-xs font-bold uppercase tracking-[0.22em] text-chakra">
-            CHAPTER V // NINJA MISSION JOURNEY
+            CHAPTER 5 // NINJA MISSION JOURNEY
           </span>
           <h2 className="font-display-cfg mt-2 text-[clamp(2.3rem,7vw,4.5rem)] leading-[0.95] text-rice">
             THE 24-HOUR <span className="text-flare">CAMPAIGN</span>

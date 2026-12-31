@@ -45,7 +45,7 @@ export function MissionCardsSection({ onSelectDomain }) {
       >
         <div className="mb-12 text-center">
           <span className="font-mono-cfg text-xs font-bold uppercase tracking-[0.22em] text-flare">
-            CHAPTER IV // SIX ELEMENTAL MISSIONS
+            CHAPTER 4 // SIX ELEMENTAL MISSIONS
           </span>
           <h2 className="font-display-cfg mt-2 text-[clamp(2.3rem,7vw,4.5rem)] leading-[0.95] text-rice">
             CHOOSE YOUR <span className="text-flare">MISSION SCROLL</span>

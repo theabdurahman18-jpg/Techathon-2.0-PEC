@@ -72,7 +72,7 @@ export function StorySection() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
             <span className="font-mono-cfg text-xs font-bold uppercase tracking-[0.22em] text-flare">
-              CHAPTER I // THE WILL OF FIRE
+              CHAPTER 2 // THE WILL OF FIRE
             </span>
             <h2 className="font-display-cfg mt-3 text-[clamp(2.2rem,7vw,4.5rem)] leading-[0.95] text-rice">
               WHERE IDEAS IGNITE INTO{' '}

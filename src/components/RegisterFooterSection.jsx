@@ -191,7 +191,7 @@ export function RegisterFooterSection({
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <span className="font-mono-cfg text-xs font-bold uppercase tracking-[0.22em] text-flare">
-                CHAPTER VII // SHINOBI CODE
+                SHINOBI CODE
               </span>
               <h2 className="font-display-cfg mt-2 text-3xl text-rice sm:text-5xl">
                 RULES &amp; GUIDELINES
@@ -277,7 +277,7 @@ export function RegisterFooterSection({
         >
           <div className="text-center">
             <span className="font-mono-cfg text-xs font-bold uppercase tracking-[0.22em] text-flare">
-              CHAPTER VIII // SUMMONING SEAL
+              SUMMONING SEAL
             </span>
             <h2 className="font-display-cfg mt-2 text-[clamp(2.4rem,7vw,4.8rem)] leading-[0.95] text-rice">
               REGISTER YOUR <span className="text-flare">SQUAD</span>

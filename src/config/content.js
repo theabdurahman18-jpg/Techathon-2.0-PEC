@@ -124,7 +124,7 @@ export const ANNOUNCEMENTS = [
 ];
 
 export const LEGACY_COPY = {
-  eyebrow: "CHAPTER III // TECHATHON X'26 LEGACY",
+  eyebrow: "CHAPTER 3 // TECHATHON X'26 LEGACY",
   heading: 'Memorable Moments From Our 2026 Edition',
   subhead:
     'On March 4th & 5th, 2026, innovators gathered across 6 domains for an unforgettable 24-hour sprint at Prathyusha Engineering College. Now the saga evolves into TECHATHON X 2.0.',

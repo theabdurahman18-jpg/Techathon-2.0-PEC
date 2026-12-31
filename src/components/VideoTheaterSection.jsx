@@ -85,7 +85,7 @@ export function VideoTheaterSection() {
           <div>
             <span className="inline-flex items-center gap-2 font-mono-cfg text-xs font-bold uppercase tracking-[0.22em] text-chakra">
               <Film className="h-4 w-4" aria-hidden="true" />
-              CHAPTER II // CINEMA REEL
+              CHAPTER 3 // CINEMA REEL
             </span>
             <h2 className="font-display-cfg mt-2 text-[clamp(2.2rem,6.5vw,4.2rem)] leading-[0.96] text-rice">
               CAMPUS &amp; <span className="text-flare">TECHATHON X&apos;26</span> FILMS

@@ -38,7 +38,7 @@ export function PrizesGuildSection() {
         {/* PRIZES PODIUM */}
         <div className="mb-12 text-center">
           <span className="font-mono-cfg text-xs font-bold uppercase tracking-[0.22em] text-gold">
-            CHAPTER VI // GLORY &amp; REWARDS
+            CHAPTER 6 // GLORY &amp; REWARDS
           </span>
           <h2 className="font-display-cfg mt-2 text-[clamp(2.3rem,7vw,4.5rem)] leading-[0.95] text-rice">
             PRIZE POOL &amp; <span className="text-flare">HONORS</span>
