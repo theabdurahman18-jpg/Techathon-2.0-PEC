@@ -112,7 +112,7 @@ export function StorySection() {
           {/* Animated Count-Up Milestones */}
           <div className="grid grid-cols-2 gap-4 lg:col-span-5">
             <StatBlock target={24} label="Hours Non-Stop" active={inView} />
-            <StatBlock target={6} suffix="+" label="Mission Domains" active={inView} />
+            <StatBlock target={6} suffix="" label="Mission Domains" active={inView} />
             <StatBlock target={30} suffix="K+" label="2026 Prize Legacy" active={inView} />
           </div>
         </div>
