@@ -84,12 +84,14 @@ export function CinematicIntro({ onComplete }) {
           alt="Prathyusha Engineering College"
           className="mb-1.5 h-10 w-auto object-contain drop-shadow-[0_2px_10px_rgba(255,107,26,0.35)]"
         />
-        <span className="font-mono-cfg text-[10px] font-bold uppercase tracking-[0.24em] text-flare">
+        <span className="font-mono-cfg text-sm font-extrabold uppercase tracking-[0.18em] text-flare sm:text-base">
           Prathyusha Engineering College
         </span>
-        <h2 className="font-display-cfg mt-0.5 text-2xl font-black uppercase tracking-wider text-rice">
-          TECHATHON <span className="text-flare">X 2.0</span>
-        </h2>
+        <img
+          src="/assets/techathon-logo.png"
+          alt="TECHATHON X 2.0"
+          className="mt-1.5 h-12 w-auto object-contain drop-shadow-[0_2px_12px_rgba(255,107,26,0.35)]"
+        />
       </div>
 
       <video

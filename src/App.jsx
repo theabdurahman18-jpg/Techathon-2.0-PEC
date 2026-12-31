@@ -118,9 +118,7 @@ export default function App() {
         {(!isMobile || activeId === 'home') && (
           <>
             <CinemaHero
-              onRegister={() => {
-                window.open(EVENT_INFO.googleFormUrl, '_blank', 'noopener,noreferrer');
-              }}
+              onRegister={() => handleNavigate('register')}
               onWatchReel={() => handleNavigate('cinema')}
             />
             <SponsorMarquee />

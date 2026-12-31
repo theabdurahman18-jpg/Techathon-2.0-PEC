@@ -15,7 +15,6 @@ const MOBILE_NAV_ITEMS = [
   { id: 'legacy', label: 'X26', icon: History },
   { id: 'journey', label: 'Journey', icon: Compass },
   { id: 'prizes', label: 'Prizes', icon: Award },
-  { id: 'register', label: 'Register', icon: Flame, isCta: true },
 ];
 
 export function MobileActionBar({ activeId = 'home', onNavigate }) {

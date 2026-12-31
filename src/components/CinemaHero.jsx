@@ -213,14 +213,6 @@ export function CinemaHero({ onRegister, onWatchReel }) {
               <Flame className="h-5 w-5" aria-hidden="true" />
               <span>Claim Mission Spot</span>
             </button>
-            <button
-              type="button"
-              onClick={onWatchReel}
-              className="inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-full border border-rice/30 bg-eclipse/65 px-7 text-sm font-bold uppercase tracking-[0.12em] text-rice backdrop-blur-md transition-colors hover:border-chakra hover:text-chakra"
-            >
-              <Play className="h-4 w-4 fill-current" aria-hidden="true" />
-              <span>Watch Campus &amp; X&apos;26 Films</span>
-            </button>
           </div>
         </div>
 
