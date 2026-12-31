@@ -176,6 +176,7 @@ export function CinemaHero({ onRegister, onWatchReel }) {
                   alt={EVENT_INFO.college}
                   width="56"
                   height="56"
+                  decoding="async"
                   className="h-14 w-14 shrink-0 rounded-full border border-gold/60 bg-white p-0.5 shadow-[0_0_18px_rgba(245,158,11,0.4)]"
                 />
                 <div className="min-w-0 flex-1 text-center">
@@ -229,6 +230,7 @@ export function CinemaHero({ onRegister, onWatchReel }) {
             <img
               src={ASSETS.techathonLogo}
               alt="TECHATHON X 2.0"
+              decoding="async"
               className="h-auto w-[min(92vw,540px)] object-contain drop-shadow-[0_14px_34px_rgba(255,159,28,0.28)]"
             />
           </h1>
@@ -318,6 +320,7 @@ export function CinemaHero({ onRegister, onWatchReel }) {
         <img
           src={ASSETS.narutoHero}
           alt="Naruto Uzumaki"
+          decoding="async"
           className="animate-float-slow relative h-[210px] w-auto object-contain opacity-45 drop-shadow-[0_16px_40px_rgba(255,159,28,0.35)] sm:h-[300px] sm:opacity-70 lg:h-[430px] lg:opacity-95 xl:h-[520px]"
         />
       </div>

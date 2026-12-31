@@ -108,7 +108,7 @@ export function VideoTheaterSection() {
                   playsInline
                   webkit-playsinline="true"
                   muted={isCampusReel}
-                  preload="auto"
+                  preload="metadata"
                   poster={activeReel.poster}
                   onPlay={handleVideoPlay}
                   onPause={handleVideoPause}
