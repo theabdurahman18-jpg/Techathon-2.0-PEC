@@ -64,7 +64,7 @@ export const VIDEO_REELS = [
     title: 'Prathyusha Engineering College',
     subtitle: 'Inside our sprawling Autonomous campus in Thiruvallur, Tamil Nadu',
     duration: 'Campus Showcase',
-    src: 'https://techathon-2-0-pec.vercel.app/videos/collegevideo.mp4',
+    src: 'https://techathonx2k26-pec.vercel.app/videos/collegevideo.mp4',
     poster: '/art/arena-dojo-night.jpg',
     useInstrumentalMusic: true,
   },
