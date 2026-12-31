@@ -128,7 +128,7 @@ export function CinemaNavbar({ activeId, onNavigate, onReplayIntro }) {
                 type="button"
                 onClick={() => setOpen((v) => !v)}
                 aria-label={open ? 'Close menu' : 'Open menu'}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-rice/20 bg-obsidian/80 text-rice lg:hidden"
+                className="hidden h-11 w-11 items-center justify-center rounded-full border border-rice/20 bg-obsidian/80 text-rice md:inline-flex lg:hidden"
               >
                 {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </button>

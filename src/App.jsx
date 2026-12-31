@@ -145,7 +145,7 @@ export default function App() {
         )}
       </main>
 
-      <MobileActionBar onNavigate={handleNavigate} />
+      <MobileActionBar activeId={activeId} onNavigate={handleNavigate} />
     </div>
   );
 }
