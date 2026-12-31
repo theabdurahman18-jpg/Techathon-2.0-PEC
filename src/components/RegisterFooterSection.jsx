@@ -122,6 +122,74 @@ export function RegisterFooterSection({
   const [posterOpen, setPosterOpen] = useState(false);
   const [ref, inView] = useInView();
 
+  // Auto-load and verify team details when opened from the confirmation email link
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const qSquad = (params.get('squad') || '').trim();
+    const qLeader = (params.get('leader') || '').trim();
+    const qEmail = (params.get('email') || '').trim();
+    const qDomain = (params.get('domain') || '').trim();
+    const qMembers = (params.get('members') || '').trim();
+
+    if (!qSquad || !qLeader || !qEmail) return;
+
+    setSquadName(qSquad);
+    setLeaderName(qLeader);
+    setEmail(qEmail);
+    const matchedDomain = DOMAINS.find(
+      (d) => d.title.toLowerCase() === qDomain.toLowerCase()
+    );
+    const resolvedDomain = matchedDomain ? matchedDomain.title : passDomain;
+    if (matchedDomain) setPassDomain(matchedDomain.title);
+    if (qMembers) setMemberCount(qMembers);
+    setActiveTab('pass');
+
+    let cancelled = false;
+    setVerification({
+      status: 'loading',
+      message: 'Loading your team entry pass...',
+      record: null,
+    });
+    verifyParticipantPass({
+      squadName: qSquad,
+      leaderName: qLeader,
+      email: qEmail,
+      phone: '',
+      domain: resolvedDomain,
+      memberCount: qMembers || memberCount,
+    })
+      .then((result) => {
+        if (cancelled) return;
+        if (result.verified && result.record) {
+          setVerification({
+            status: 'verified',
+            message: result.message,
+            record: result.record,
+          });
+        } else {
+          setVerification({
+            status: 'error',
+            message:
+              result.message ||
+              'Details could not be verified. Entry pass generation is blocked.',
+            record: null,
+          });
+        }
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        setVerification({
+          status: 'error',
+          message: err?.message || 'Unable to verify registration right now.',
+          record: null,
+        });
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const resetVerification = () => {
     setVerification((prev) =>
       prev.status === 'idle' ? prev : { status: 'idle', message: '', record: null }

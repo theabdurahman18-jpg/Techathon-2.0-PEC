@@ -343,7 +343,7 @@ function getDomainAbbreviation(domain) {
   if (d.indexOf('artificial intelligence') !== -1 || d === 'ai') return 'AI';
   if (d.indexOf('ar / vr') !== -1 || d.indexOf('ar/vr') !== -1 || d === 'arvr') return 'ARVR';
   if (d.indexOf('sustainab') !== -1) return 'SUS';
-  if (d.indexOf('fintech') !== -1 || d.indexOf('fin-tech') !== -1) return 'FIN';
+  if (d.indexOf('fintech') !== -1 || d.indexOf('fin-tech') !== -1) return 'FT';
   if (d.indexOf('open innovation') !== -1) return 'OI';
   if (d.indexOf('cyber') !== -1) return 'CS';
   if (d.indexOf('iot') !== -1 || d.indexOf('internet of things') !== -1) return 'IOT';
@@ -385,7 +385,7 @@ function getOrAssignTeamCode(sheet, rowIndex, domain) {
       var codeValues = sheet.getRange(2, teamCodeColIdx + 1, lastRow - 1, 1).getValues();
       for (var i = 0; i < codeValues.length; i++) {
         var val = String(codeValues[i][0] || '').trim();
-        var match = val.match(/^TX2\.0:\s*(\d+)-/i);
+        var match = val.match(/^TX2\.0[-:]\s*(\d+)-/i);
         if (match) {
           var num = parseInt(match[1], 10);
           if (!isNaN(num) && num > maxSeq) {
@@ -395,10 +395,16 @@ function getOrAssignTeamCode(sheet, rowIndex, domain) {
       }
     }
 
-    var nextSeq = maxSeq + 1;
+    var props = PropertiesService.getScriptProperties();
+    var storedSeq = parseInt(props.getProperty('LAST_TEAM_CODE_SEQ') || '0', 10);
+    if (isNaN(storedSeq)) storedSeq = 0;
+
+    var nextSeq = Math.max(maxSeq, storedSeq) + 1;
+    props.setProperty('LAST_TEAM_CODE_SEQ', String(nextSeq));
+
     var seqStr = String(nextSeq).padStart(2, '0');
     var abbr = getDomainAbbreviation(domain);
-    var teamCode = 'TX2.0: ' + seqStr + '-' + abbr;
+    var teamCode = 'TX2.0-' + seqStr + '-' + abbr;
 
     existingCell.setValue(teamCode);
     SpreadsheetApp.flush();
@@ -466,6 +472,17 @@ function sendRegistrationConfirmationOnSubmit(e) {
       : 'Selected Domain';
   var rowIndex = e && e.range ? e.range.getRow() : sheet.getLastRow();
   var teamCode = getOrAssignTeamCode(sheet, rowIndex, domain);
+  var primaryEmail = recipients[0];
+  var passUrl =
+    'https://techathon-2-0-pec.vercel.app/?squad=' +
+    encodeURIComponent(squadName) +
+    '&leader=' +
+    encodeURIComponent(leaderName) +
+    '&email=' +
+    encodeURIComponent(primaryEmail) +
+    '&domain=' +
+    encodeURIComponent(domain) +
+    '#squad-pass';
 
   var subject = 'TECHATHON X 2.0 — Registration Confirmed (' + squadName + ' | ' + teamCode + ')';
   var body =
@@ -481,13 +498,13 @@ function sendRegistrationConfirmationOnSubmit(e) {
     'Team Leader: ' + leaderName + '\n\n' +
     'Selected Domain: ' + domain + '\n\n' +
     'Event: TECHATHON X 2.0\n\n' +
+    'Generate Your Squad Entry Pass: ' + passUrl + '\n\n' +
     'Registration Verification & Entry Pass\n\n' +
     'All registered teams are requested to visit the official TECHATHON X 2.0 website and navigate to the Squad Pass Studio section.\n\n' +
     'Through this section, you can:\n\n' +
     "- Verify your team's registration details.\n" +
     '- Confirm your selected domain and team information.\n' +
     '- Generate your official hackathon entry pass.\n\n' +
-    'Squad Pass Studio (View & Download Entry Pass): https://techathon-2-0-pec.vercel.app/#squad-pass\n' +
     'Official Website: https://techathon-2-0-pec.vercel.app\n\n' +
     'Important Instructions\n\n' +
     '1. Verify that all team details are correct.\n' +
@@ -501,11 +518,56 @@ function sendRegistrationConfirmationOnSubmit(e) {
     'Department of Artificial Intelligence and Data Science\n' +
     'Prathyusha Engineering College';
 
+  var escapeHtml = function (str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  };
+
+  var htmlBody =
+    '<div style="font-family:Arial,sans-serif;line-height:1.6;color:#1f2937;">' +
+    '<p>Dear ' + escapeHtml(leaderName) + ',</p>' +
+    '<p>Greetings from the TECHATHON X 2.0 Organizing Committee!</p>' +
+    '<p><strong>Congratulations! 🎉</strong></p>' +
+    "<p>We are pleased to inform you that your team's registration for <strong>TECHATHON X 2.0</strong>, a 24-Hour National-Level Hackathon organized by the Department of Artificial Intelligence and Data Science, Prathyusha Engineering College, has been successfully confirmed.</p>" +
+    '<h3 style="margin-bottom:8px;">Registration Details</h3>' +
+    '<p style="margin:4px 0;"><strong>Team Code:</strong> ' + escapeHtml(teamCode) + '</p>' +
+    '<p style="margin:4px 0;"><strong>Team Name:</strong> ' + escapeHtml(squadName) + '</p>' +
+    '<p style="margin:4px 0;"><strong>Team Leader:</strong> ' + escapeHtml(leaderName) + '</p>' +
+    '<p style="margin:4px 0;"><strong>Selected Domain:</strong> ' + escapeHtml(domain) + '</p>' +
+    '<p style="margin:4px 0;"><strong>Event:</strong> TECHATHON X 2.0</p>' +
+    '<p style="margin:18px 0;">' +
+    '<a href="' + escapeHtml(passUrl) + '" style="display:inline-block;background:#ea580c;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:999px;">Generate Your Squad Entry Pass</a>' +
+    '</p>' +
+    '<h3 style="margin-bottom:8px;">Registration Verification &amp; Entry Pass</h3>' +
+    '<p>All registered teams are requested to visit the official TECHATHON X 2.0 website and navigate to the Squad Pass Studio section.</p>' +
+    '<p>Through this section, you can:</p>' +
+    '<ul>' +
+    "<li>Verify your team's registration details.</li>" +
+    '<li>Confirm your selected domain and team information.</li>' +
+    '<li>Generate your official hackathon entry pass.</li>' +
+    '</ul>' +
+    '<p><strong>Official Website:</strong> <a href="https://techathon-2-0-pec.vercel.app">https://techathon-2-0-pec.vercel.app</a></p>' +
+    '<h3 style="margin-bottom:8px;">Important Instructions</h3>' +
+    '<ol>' +
+    '<li>Verify that all team details are correct.</li>' +
+    '<li>Generate your official entry pass through the website.</li>' +
+    '<li>Keep your entry pass ready for the event.</li>' +
+    '<li>Stay connected with official communication channels for further updates.</li>' +
+    '</ol>' +
+    '<p>We look forward to welcoming your team to TECHATHON X 2.0!</p>' +
+    '<p>Get ready to innovate, collaborate and build something extraordinary. Wishing your team the very best! 🚀</p>' +
+    '<p>Best Regards,<br><strong>TECHATHON X 2.0 Organizing Committee</strong><br>Department of Artificial Intelligence and Data Science<br>Prathyusha Engineering College</p>' +
+    '</div>';
+
   recipients.forEach(function (email) {
     MailApp.sendEmail({
       to: email,
       subject: subject,
       body: body,
+      htmlBody: htmlBody,
     });
   });
 }
