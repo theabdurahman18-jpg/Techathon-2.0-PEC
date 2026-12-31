@@ -14,6 +14,7 @@ import { PrizesGuildSection } from './components/PrizesGuildSection';
 import { RegisterFooterSection } from './components/RegisterFooterSection';
 import { ScrollMotionLayer } from './components/ScrollMotionLayer';
 import { MobileActionBar } from './components/MobileActionBar';
+import { MobileTouchCursor } from './components/MobileTouchCursor';
 
 export default function App() {
   const [showIntro, setShowIntro] = useState(() => {
@@ -106,6 +107,7 @@ export default function App() {
         }}
       />
       <ScrollMotionLayer />
+      <MobileTouchCursor />
       {showIntro && <CinematicIntro onComplete={() => setShowIntro(false)} />}
 
       <CinemaNavbar

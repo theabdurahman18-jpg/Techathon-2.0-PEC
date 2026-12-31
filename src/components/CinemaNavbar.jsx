@@ -126,6 +126,16 @@ export function CinemaNavbar({ activeId, onNavigate, onReplayIntro }) {
 
               <button
                 type="button"
+                onClick={() => go('register')}
+                aria-label="Register and Squad Pass"
+                className="btn-flare inline-flex min-h-[36px] items-center gap-1 rounded-full px-3 py-1.5 font-mono-cfg text-[10px] font-extrabold uppercase tracking-wider sm:hidden"
+              >
+                <Flame className="h-3 w-3" aria-hidden="true" />
+                <span>Register</span>
+              </button>
+
+              <button
+                type="button"
                 onClick={onReplayIntro}
                 aria-label="Back to Entry"
                 className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-flare/50 bg-flare/15 px-3 py-1.5 font-mono-cfg text-[10px] font-bold uppercase tracking-wider text-flare transition-colors hover:bg-flare/25 md:hidden"
