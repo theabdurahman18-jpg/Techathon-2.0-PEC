@@ -168,19 +168,50 @@ export function CinemaHero({ onRegister, onWatchReel }) {
         >
           {/* 1. Prathyusha Engineering College, 2. College Logo, 3. Department, 4. Live Beacon Pill */}
           <div className="flex flex-col items-start">
-            <p className="text-base font-extrabold uppercase leading-tight tracking-[0.09em] text-white drop-shadow-[0_2px_12px_rgba(245,158,11,0.6)] sm:text-xl md:text-2xl">
-              {EVENT_INFO.college}
-            </p>
-            <img
-              src={ASSETS.pecLogo}
-              alt={EVENT_INFO.college}
-              width="56"
-              height="56"
-              className="mt-3 h-12 w-12 shrink-0 rounded-full bg-rice p-0.5 shadow-[0_0_18px_rgba(245,158,11,0.35)] sm:h-14 sm:w-14"
-            />
-            <p className="mt-3 inline-block rounded-md border border-flare/50 bg-flare/20 px-2.5 py-0.5 text-xs font-bold uppercase tracking-[0.08em] text-[#FDE68A] shadow-[0_0_16px_rgba(234,88,12,0.28)] sm:text-sm md:text-[15px]">
-              {EVENT_INFO.department}
-            </p>
+            {/* Mobile-only layout: Logo on left, centered college name + divider, department in golden border */}
+            <div className="w-full md:hidden">
+              <div className="flex w-full items-center gap-3">
+                <img
+                  src={ASSETS.pecLogo}
+                  alt={EVENT_INFO.college}
+                  width="56"
+                  height="56"
+                  className="h-14 w-14 shrink-0 rounded-full border border-gold/60 bg-white p-0.5 shadow-[0_0_18px_rgba(245,158,11,0.4)]"
+                />
+                <div className="min-w-0 flex-1 text-center">
+                  <p className="text-[15px] font-extrabold uppercase leading-snug tracking-[0.08em] text-white drop-shadow-[0_2px_12px_rgba(245,158,11,0.55)]">
+                    {EVENT_INFO.college}
+                  </p>
+                  <div
+                    aria-hidden="true"
+                    className="mx-auto mt-1.5 h-[1px] w-full bg-gradient-to-r from-transparent via-gold/75 to-transparent"
+                  />
+                </div>
+              </div>
+              <div className="mt-3 flex w-full justify-center">
+                <p className="rounded-xl border border-gold/65 bg-eclipse/75 px-4 py-2 text-center text-[11px] font-bold uppercase leading-snug tracking-[0.08em] text-[#FDE68A] shadow-[0_0_18px_rgba(245,158,11,0.22)]">
+                  {EVENT_INFO.department}
+                </p>
+              </div>
+            </div>
+
+            {/* Tablet & Desktop layout (unchanged) */}
+            <div className="hidden flex-col items-start md:flex">
+              <p className="text-base font-extrabold uppercase leading-tight tracking-[0.09em] text-white drop-shadow-[0_2px_12px_rgba(245,158,11,0.6)] sm:text-xl md:text-2xl">
+                {EVENT_INFO.college}
+              </p>
+              <img
+                src={ASSETS.pecLogo}
+                alt={EVENT_INFO.college}
+                width="56"
+                height="56"
+                className="mt-3 h-12 w-12 shrink-0 rounded-full bg-rice p-0.5 shadow-[0_0_18px_rgba(245,158,11,0.35)] sm:h-14 sm:w-14"
+              />
+              <p className="mt-3 inline-block rounded-md border border-flare/50 bg-flare/20 px-2.5 py-0.5 text-xs font-bold uppercase tracking-[0.08em] text-[#FDE68A] shadow-[0_0_16px_rgba(234,88,12,0.28)] sm:text-sm md:text-[15px]">
+                {EVENT_INFO.department}
+              </p>
+            </div>
+
             <div className="mt-4 inline-flex max-w-full items-center gap-2.5 rounded-full border border-flare/50 bg-eclipse/75 px-4 py-1.5 backdrop-blur-md">
               <span className="relative flex h-2.5 w-2.5 shrink-0">
                 <span className="animate-pulse-beacon absolute inline-flex h-full w-full rounded-full bg-flare" />
