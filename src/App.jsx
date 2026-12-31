@@ -94,7 +94,7 @@ export default function App() {
       {/* Persistent lighter Hidden Leaf Village backdrop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center opacity-65 md:opacity-50"
+        className="pointer-events-none fixed inset-0 z-0 bg-[length:100%_auto] bg-top bg-no-repeat opacity-65 md:bg-cover md:bg-center md:opacity-50"
         style={{ backgroundImage: "url('/assets/bg-konoha-village.jpg')" }}
       />
       <div
