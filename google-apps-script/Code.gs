@@ -22,6 +22,11 @@ const HEADER_ALIASES = {
     'name of the team',
   ],
   leaderName: [
+    'lead name',
+    'team lead name',
+    'squad lead name',
+    'team lead',
+    'squad lead',
     'leader name',
     'squad leader',
     'squad leader name',
