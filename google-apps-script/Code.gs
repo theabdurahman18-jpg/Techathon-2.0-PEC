@@ -512,10 +512,11 @@ function sendRegistrationConfirmationOnSubmit(e) {
     encodeURIComponent(domain) +
     '#squad-pass';
 
+  var greetingName = /^\d+$/.test(leaderName) ? leaderName + ' members' : leaderName;
   var subject = 'TECHATHON X 2.0 — Registration Confirmed (' + squadName + ' | ' + teamCode + ')';
   var body =
     'Dear ' +
-    leaderName +
+    greetingName +
     ',\n\n' +
     'Greetings from the TECHATHON X 2.0 Organizing Committee!\n\n' +
     'Congratulations! 🎉\n\n' +
@@ -556,7 +557,7 @@ function sendRegistrationConfirmationOnSubmit(e) {
 
   var htmlBody =
     '<div style="font-family:Arial,sans-serif;line-height:1.6;color:#1f2937;">' +
-    '<p>Dear ' + escapeHtml(leaderName) + ',</p>' +
+    '<p>Dear ' + escapeHtml(greetingName) + ',</p>' +
     '<p>Greetings from the TECHATHON X 2.0 Organizing Committee!</p>' +
     '<p><strong>Congratulations! 🎉</strong></p>' +
     "<p>We are pleased to inform you that your team's registration for <strong>TECHATHON X 2.0</strong>, a 24-Hour National-Level Hackathon organized by the Department of Artificial Intelligence and Data Science, Prathyusha Engineering College, has been successfully confirmed.</p>" +
