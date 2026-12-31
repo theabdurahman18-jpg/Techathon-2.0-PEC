@@ -105,7 +105,7 @@ export default function App() {
             'radial-gradient(ellipse 80% 55% at 50% 15%, rgba(255,159,28,0.16), transparent 65%), linear-gradient(180deg, rgba(34,22,24,0.32) 0%, rgba(30,22,24,0.42) 55%, rgba(24,36,32,0.50) 100%)',
         }}
       />
-      <ScrollMotionLayer />
+      {!showIntro && <ScrollMotionLayer />}
       <MobileTouchCursor />
       {showIntro && <CinematicIntro onComplete={() => setShowIntro(false)} />}
 

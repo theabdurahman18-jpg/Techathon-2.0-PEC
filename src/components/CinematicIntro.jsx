@@ -15,6 +15,7 @@ export function CinematicIntro({ onComplete }) {
   const videoRef = useRef(null);
   const [exiting, setExiting] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
+  const [isReady, setIsReady] = useState(false);
 
   const finish = () => {
     if (exiting) return;
@@ -36,19 +37,33 @@ export function CinematicIntro({ onComplete }) {
     }
 
     const vid = videoRef.current;
-    if (!vid) return;
+    if (!vid) return undefined;
 
-    vid.muted = false;
-    vid.volume = 1.0;
-    const playPromise = vid.play();
-    if (playPromise !== undefined) {
-      playPromise.catch(() => {
-        // Browser blocked unmuted autoplay: fall back to muted autoplay & show Sound toggle
-        vid.muted = true;
-        setIsMuted(true);
-        vid.play().catch(() => {});
-      });
+    const startPlayback = () => {
+      setIsReady(true);
+      vid.muted = false;
+      vid.volume = 1.0;
+      const playPromise = vid.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          // Browser blocked unmuted autoplay: fall back to muted autoplay & show Sound toggle
+          vid.muted = true;
+          setIsMuted(true);
+          vid.play().catch(() => {});
+        });
+      }
+    };
+
+    if (vid.readyState >= 3) {
+      startPlayback();
+      return undefined;
     }
+
+    vid.addEventListener('canplay', startPlayback, { once: true });
+    vid.load();
+    return () => {
+      vid.removeEventListener('canplay', startPlayback);
+    };
   }, []);
 
   const toggleSound = () => {
@@ -97,13 +112,16 @@ export function CinematicIntro({ onComplete }) {
       <video
         ref={videoRef}
         src="/assets/intro-video.mp4"
-        autoPlay
         playsInline
         webkit-playsinline="true"
         preload="auto"
+        disablePictureInPicture
+        onCanPlay={() => setIsReady(true)}
         onEnded={finish}
         onError={finish}
-        className="relative z-10 w-screen transform-gpu border-y border-flare/30 object-contain shadow-[0_0_40px_rgba(255,107,26,0.2)] md:h-screen md:border-0 md:object-cover md:shadow-none md:brightness-[1.04] md:contrast-[1.08] md:saturate-[1.12]"
+        className={`relative z-10 w-screen transform-gpu will-change-transform [backface-visibility:hidden] border-y border-flare/30 object-contain shadow-[0_0_40px_rgba(255,107,26,0.2)] transition-opacity duration-300 md:h-screen md:border-0 md:object-cover md:shadow-none ${
+          isReady ? 'opacity-100' : 'opacity-0'
+        }`}
       />
 
       {/* Mobile Bottom Tagline */}
