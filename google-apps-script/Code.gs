@@ -337,7 +337,7 @@ function doPost(e) {
   }
 }
 
-function getDomainAbbreviation(domain) {
+function tryGetDomainAbbreviation(domain) {
   var d = normalizeText(domain);
   if (d.indexOf('artificial intelligence') !== -1 || d === 'ai') return 'AI';
   if (d.indexOf('ar / vr') !== -1 || d.indexOf('ar/vr') !== -1 || d === 'arvr') return 'ARVR';
@@ -345,7 +345,12 @@ function getDomainAbbreviation(domain) {
   if (d.indexOf('fintech') !== -1 || d.indexOf('fin-tech') !== -1) return 'FT';
   if (d.indexOf('open innovation') !== -1) return 'OI';
   if (d.indexOf('health') !== -1) return 'HC';
+  return '';
+}
 
+function getDomainAbbreviation(domain) {
+  var abbr = tryGetDomainAbbreviation(domain);
+  if (abbr) return abbr;
   throw new Error('Unrecognized domain for Team Code generation: "' + String(domain || '') + '"');
 }
 
@@ -480,7 +485,17 @@ function sendRegistrationConfirmationOnSubmit(e) {
   var domain =
     col.domain !== undefined && rowValues[col.domain]
       ? String(rowValues[col.domain]).trim()
-      : 'Selected Domain';
+      : '';
+  if (!tryGetDomainAbbreviation(domain)) {
+    for (var dIdx = 0; dIdx < rowValues.length; dIdx++) {
+      var candidateDomain = String(rowValues[dIdx] || '').trim();
+      if (tryGetDomainAbbreviation(candidateDomain)) {
+        domain = candidateDomain;
+        break;
+      }
+    }
+  }
+  if (!domain) domain = 'Selected Domain';
   var rowIndex = e && e.range ? e.range.getRow() : sheet.getLastRow();
   var teamCode = getOrAssignTeamCode(sheet, rowIndex, domain);
 
