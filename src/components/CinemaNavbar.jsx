@@ -124,15 +124,16 @@ export function CinemaNavbar({ activeId, onNavigate, onReplayIntro }) {
                 <span>Register</span>
               </a>
 
-              <button
-                type="button"
-                onClick={() => go('register')}
-                aria-label="Register and Squad Pass"
+              <a
+                href={EVENT_INFO.googleFormUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Register on Google Form"
                 className="btn-flare inline-flex min-h-[36px] items-center gap-1 rounded-full px-3 py-1.5 font-mono-cfg text-[10px] font-extrabold uppercase tracking-wider sm:hidden"
               >
                 <Flame className="h-3 w-3" aria-hidden="true" />
                 <span>Register</span>
-              </button>
+              </a>
 
               <button
                 type="button"
