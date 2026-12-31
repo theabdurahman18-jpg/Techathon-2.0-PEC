@@ -125,8 +125,12 @@ export default function App() {
           </>
         )}
         {(!isMobile || activeId === 'story') && <StorySection />}
-        {(!isMobile || activeId === 'cinema') && <VideoTheaterSection />}
-        {(!isMobile || activeId === 'legacy') && <LegacySection />}
+        {(!isMobile || activeId === 'cinema') && (
+          <>
+            <VideoTheaterSection />
+            <LegacySection />
+          </>
+        )}
         {(!isMobile || activeId === 'domains') && (
           <MissionCardsSection onSelectDomain={handleSelectDomain} />
         )}

@@ -11,8 +11,7 @@ import {
 const MOBILE_NAV_ITEMS = [
   { id: 'home', label: 'Home', icon: Home },
   { id: 'story', label: 'Story', icon: BookOpen },
-  { id: 'cinema', label: 'Videos', icon: Film },
-  { id: 'legacy', label: 'X26', icon: History },
+  { id: 'cinema', label: 'X26 Media', icon: Film },
   { id: 'journey', label: 'Journey', icon: Compass },
   { id: 'prizes', label: 'Prizes', icon: Award },
 ];

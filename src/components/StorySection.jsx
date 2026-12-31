@@ -88,7 +88,7 @@ export function StorySection() {
             </p>
             <p className="mt-3 text-sm leading-relaxed text-silver sm:text-base">
               Just as shinobi squads combine unique strengths to conquer S-rank missions,
-              teams of 2 to 3 builders enter a 24-hour cinematic crucible to ideate,
+              teams of 2 to 4 builders enter a 24-hour cinematic crucible to ideate,
               architect, and deploy working technology solutions judged by industry leaders.
             </p>
 
