@@ -94,7 +94,7 @@ export default function App() {
       {/* Persistent lighter Hidden Leaf Village backdrop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center opacity-50"
+        className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center opacity-65 md:opacity-50"
         style={{ backgroundImage: "url('/assets/bg-konoha-village.jpg')" }}
       />
       <div
@@ -102,7 +102,7 @@ export default function App() {
         className="pointer-events-none fixed inset-0 z-0"
         style={{
           background:
-            'radial-gradient(ellipse 80% 55% at 50% 15%, rgba(255,159,28,0.14), transparent 65%), linear-gradient(180deg, rgba(34,22,24,0.46) 0%, rgba(30,22,24,0.56) 55%, rgba(24,36,32,0.62) 100%)',
+            'radial-gradient(ellipse 80% 55% at 50% 15%, rgba(255,159,28,0.16), transparent 65%), linear-gradient(180deg, rgba(34,22,24,0.32) 0%, rgba(30,22,24,0.42) 55%, rgba(24,36,32,0.50) 100%)',
         }}
       />
       <ScrollMotionLayer />
