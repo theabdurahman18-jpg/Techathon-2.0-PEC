@@ -174,9 +174,9 @@ export function CinemaHero({ onRegister, onWatchReel }) {
             <img
               src={ASSETS.pecLogo}
               alt={EVENT_INFO.college}
-              width="56"
-              height="56"
-              className="mt-3 h-12 w-12 shrink-0 rounded-full bg-rice p-0.5 shadow-[0_0_18px_rgba(245,158,11,0.35)] sm:h-14 sm:w-14"
+              width="80"
+              height="80"
+              className="mt-3 h-16 w-16 shrink-0 rounded-full border-2 border-gold/65 bg-white p-0.5 shadow-[0_0_24px_rgba(245,158,11,0.42)] sm:h-20 sm:w-20"
             />
             <p className="mt-3 inline-block rounded-md border border-flare/50 bg-flare/20 px-2.5 py-0.5 text-xs font-bold uppercase tracking-[0.08em] text-[#FDE68A] shadow-[0_0_16px_rgba(234,88,12,0.28)] sm:text-sm md:text-[15px]">
               {EVENT_INFO.department}
