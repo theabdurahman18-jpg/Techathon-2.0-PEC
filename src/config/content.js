@@ -31,7 +31,7 @@ export const EVENT_INFO = {
   venueShort: 'Venue Details Will Be Announced Soon',
   address: 'Prathyusha Engineering College, Poonamallee-Thiruvallur Road, Tamil Nadu 602025',
   mapsUrl: 'https://maps.app.goo.gl/pQz1anqmFB9tgDjJA',
-  contactEmail: '',
+  contactEmail: 'techathonx2k26.pec@gmail.com',
   whatsappGroupUrl: 'https://chat.whatsapp.com/JsjLzazLOwAHy8Qkf3Hyx9?s=sh&p=a&iam=2',
   instagramUrl: 'https://www.instagram.com/techathonx_2.0?utm_source=qr&evlk=MjM2c29yN3RyenY0',
   registrationFee: '₹400 per team (External) / ₹300 per team (Internal)',
