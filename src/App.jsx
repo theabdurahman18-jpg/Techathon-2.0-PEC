@@ -115,7 +115,11 @@ export default function App() {
         onReplayIntro={() => setShowIntro(true)}
       />
 
-      <main className={`relative z-10 ${isMobile ? 'min-h-[100dvh] pb-20' : ''}`}>
+      <main
+        className={`relative z-10 ${
+          isMobile ? `min-h-[100dvh] pb-20 ${activeId !== 'home' ? 'pt-28' : ''}` : ''
+        }`}
+      >
         {(!isMobile || activeId === 'home') && (
           <>
             <CinemaHero
