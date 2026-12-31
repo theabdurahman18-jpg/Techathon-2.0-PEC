@@ -7,8 +7,6 @@ export function VideoTheaterSection() {
   const [activeReel, setActiveReel] = useState(VIDEO_REELS[0]);
   const [ref, inView] = useInView();
 
-  const isCampusReel = Boolean(activeReel.useInstrumentalMusic);
-
   return (
     <section
       id="cinema"
@@ -52,16 +50,9 @@ export function VideoTheaterSection() {
                   controls
                   playsInline
                   webkit-playsinline="true"
-                  muted={isCampusReel}
-                  preload="auto"
+                  preload="metadata"
                   poster={activeReel.poster}
-                  onVolumeChange={(e) => {
-                    if (isCampusReel && (!e.currentTarget.muted || e.currentTarget.volume > 0)) {
-                      e.currentTarget.muted = true;
-                      e.currentTarget.volume = 0;
-                    }
-                  }}
-                  className={`h-full w-full transform-gpu object-cover ${isCampusReel ? 'campus-video-no-mute' : ''}`}
+                  className="h-full w-full transform-gpu object-cover"
                 >
                   <source src={activeReel.src} type="video/mp4" />
                   Your browser does not support HTML5 video playback.

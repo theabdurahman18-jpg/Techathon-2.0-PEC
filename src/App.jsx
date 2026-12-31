@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { ASSETS, DOMAINS, EVENT_INFO, NAV_ITEMS } from './config/content';
+import { useCallback, useEffect, useState } from 'react';
+import { DOMAINS, EVENT_INFO, NAV_ITEMS } from './config/content';
 import { useMediaQuery } from './hooks/useMediaQuery';
 import { CinematicIntro } from './components/CinematicIntro';
 import { CinemaNavbar } from './components/CinemaNavbar';
@@ -28,47 +28,6 @@ export default function App() {
   const [activeId, setActiveId] = useState('home');
   const [registerTab, setRegisterTab] = useState('qr');
   const [passDomain, setPassDomain] = useState(DOMAINS[0].title);
-  const bgmRef = useRef(null);
-
-  // Auto-play website background music on both desktop and mobile (with first-gesture fallback if blocked by browser autoplay policy)
-  useEffect(() => {
-    const audio = bgmRef.current;
-    if (!audio) return undefined;
-
-    if (showIntro) {
-      audio.pause();
-      return undefined;
-    }
-
-    audio.volume = 0.25;
-    let unlocked = false;
-
-    const removeUnlockListeners = () => {
-      window.removeEventListener('pointerdown', tryPlay);
-      window.removeEventListener('touchstart', tryPlay);
-      window.removeEventListener('keydown', tryPlay);
-    };
-
-    const tryPlay = () => {
-      if (unlocked) return;
-      audio
-        .play()
-        .then(() => {
-          unlocked = true;
-          removeUnlockListeners();
-        })
-        .catch(() => {
-          // Wait for first user gesture if browser blocks unmuted autoplay
-        });
-    };
-
-    tryPlay();
-    window.addEventListener('pointerdown', tryPlay, { passive: true });
-    window.addEventListener('touchstart', tryPlay, { passive: true });
-    window.addEventListener('keydown', tryPlay, { passive: true });
-
-    return removeUnlockListeners;
-  }, [showIntro]);
 
   useEffect(() => {
     if (isMobile) return undefined;
@@ -133,7 +92,6 @@ export default function App() {
 
   return (
     <div className="bg-tech-cosmos relative min-h-screen w-full overflow-x-clip text-rice">
-      <audio ref={bgmRef} src={ASSETS.collegeMusic} loop preload="auto" playsInline />
       {/* Persistent lighter Hidden Leaf Village / mobile Naruto backdrop */}
       <div
         aria-hidden="true"
