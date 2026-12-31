@@ -82,7 +82,7 @@ export function CinematicIntro({ onComplete }) {
         <img
           src="/assets/pec-logo.png"
           alt="Prathyusha Engineering College"
-          className="mb-1.5 h-10 w-auto object-contain drop-shadow-[0_2px_10px_rgba(255,107,26,0.35)]"
+          className="mx-auto mb-1.5 h-10 w-auto object-contain drop-shadow-[0_2px_10px_rgba(255,107,26,0.35)]"
         />
         <span className="font-mono-cfg text-sm font-extrabold uppercase tracking-[0.18em] text-flare sm:text-base">
           Prathyusha Engineering College
