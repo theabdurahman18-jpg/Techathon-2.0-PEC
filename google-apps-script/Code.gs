@@ -422,11 +422,9 @@ function getOrAssignTeamCode(sheet, rowIndex, domain) {
  */
 function sendRegistrationConfirmationOnSubmit(e) {
   var sheet = getTargetSheet();
+  var rowIndex = e && e.range ? e.range.getRow() : sheet.getLastRow();
   var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
-  var rowValues =
-    e && e.values
-      ? e.values
-      : sheet.getRange(sheet.getLastRow(), 1, 1, sheet.getLastColumn()).getValues()[0];
+  var rowValues = sheet.getRange(rowIndex, 1, 1, sheet.getLastColumn()).getValues()[0];
 
   var normalizedHeaders = headers.map(function (h) {
     return normalizeText(h);
@@ -496,7 +494,6 @@ function sendRegistrationConfirmationOnSubmit(e) {
     }
   }
   if (!domain) domain = 'Selected Domain';
-  var rowIndex = e && e.range ? e.range.getRow() : sheet.getLastRow();
   var teamCode = getOrAssignTeamCode(sheet, rowIndex, domain);
 
   if (recipients.length === 0) {
