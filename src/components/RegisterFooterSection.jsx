@@ -323,7 +323,7 @@ export function RegisterFooterSection({
                   <ul className="mt-6 space-y-4 text-sm text-rice/85 sm:text-base">
                     <li className="flex gap-3">
                       <span className="font-mono-cfg font-bold text-flare">01</span>
-                      <span>Form a squad of 2–3 members and pick your mission scroll.</span>
+                      <span>Form a squad of 2–4 members and pick your mission scroll.</span>
                     </li>
                     <li className="flex gap-3">
                       <span className="font-mono-cfg font-bold text-flare">02</span>
@@ -440,7 +440,6 @@ export function RegisterFooterSection({
                       }}
                       className="min-h-[48px] rounded-lg border border-rice/20 bg-eclipse px-3 text-sm text-rice focus:border-flare focus:outline-none"
                     >
-                      <option value="1">1</option>
                       <option value="2">2</option>
                       <option value="3">3</option>
                       <option value="4">4</option>

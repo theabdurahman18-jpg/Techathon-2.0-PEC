@@ -90,7 +90,7 @@ export function CinematicIntro({ onComplete }) {
         <img
           src="/assets/techathon-logo.png"
           alt="TECHATHON X 2.0"
-          className="mt-1.5 h-12 w-auto object-contain drop-shadow-[0_2px_12px_rgba(255,107,26,0.35)]"
+          className="mt-3.5 h-12 w-auto object-contain drop-shadow-[0_2px_12px_rgba(255,107,26,0.35)]"
         />
       </div>
 

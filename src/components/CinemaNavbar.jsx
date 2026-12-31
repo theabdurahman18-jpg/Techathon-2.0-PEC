@@ -126,6 +126,16 @@ export function CinemaNavbar({ activeId, onNavigate, onReplayIntro }) {
 
               <button
                 type="button"
+                onClick={onReplayIntro}
+                aria-label="Back to Entry"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-flare/50 bg-flare/15 px-3 py-1.5 font-mono-cfg text-[10px] font-bold uppercase tracking-wider text-flare transition-colors hover:bg-flare/25 md:hidden"
+              >
+                <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                <span>Entry</span>
+              </button>
+
+              <button
+                type="button"
                 onClick={() => setOpen((v) => !v)}
                 aria-label={open ? 'Close menu' : 'Open menu'}
                 className="hidden h-11 w-11 items-center justify-center rounded-full border border-rice/20 bg-obsidian/80 text-rice md:inline-flex lg:hidden"
