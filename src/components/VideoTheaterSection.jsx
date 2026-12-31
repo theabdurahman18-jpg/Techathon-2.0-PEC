@@ -106,8 +106,9 @@ export function VideoTheaterSection() {
                   key={activeReel.src}
                   controls
                   playsInline
+                  webkit-playsinline="true"
                   muted={isCampusReel}
-                  preload="metadata"
+                  preload="auto"
                   poster={activeReel.poster}
                   onPlay={handleVideoPlay}
                   onPause={handleVideoPause}
@@ -118,7 +119,7 @@ export function VideoTheaterSection() {
                       e.currentTarget.volume = 0;
                     }
                   }}
-                  className={`h-full w-full object-cover ${isCampusReel ? 'campus-video-no-mute' : ''}`}
+                  className={`h-full w-full transform-gpu object-cover ${isCampusReel ? 'campus-video-no-mute' : ''}`}
                 >
                   <source src={activeReel.src} type="video/mp4" />
                   Your browser does not support HTML5 video playback.
