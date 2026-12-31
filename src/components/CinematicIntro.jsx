@@ -80,7 +80,7 @@ export function CinematicIntro({ onComplete }) {
         preload="auto"
         onEnded={finish}
         onError={finish}
-        className="h-[100dvh] w-screen transform-gpu object-cover md:h-screen md:brightness-[1.04] md:contrast-[1.08] md:saturate-[1.12]"
+        className="h-[100dvh] w-screen transform-gpu object-contain md:h-screen md:object-cover md:brightness-[1.04] md:contrast-[1.08] md:saturate-[1.12]"
       />
 
       {/* Subtle cinematic vignette */}
