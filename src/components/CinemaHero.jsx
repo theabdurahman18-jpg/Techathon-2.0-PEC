@@ -258,14 +258,15 @@ export function CinemaHero({ onRegister, onWatchReel }) {
 
           {/* CTAs */}
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <button
-              type="button"
-              onClick={onRegister}
+            <a
+              href={EVENT_INFO.googleFormUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-flare inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-full px-8 text-sm font-extrabold uppercase tracking-[0.14em]"
             >
               <Flame className="h-5 w-5" aria-hidden="true" />
               <span>Claim Mission Spot</span>
-            </button>
+            </a>
           </div>
         </div>
 
