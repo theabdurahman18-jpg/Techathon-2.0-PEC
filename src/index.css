@@ -110,6 +110,23 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Responsive device-specific full-page background (mobile Naruto wallpaper, desktop Konoha village) */
+.responsive-site-bg {
+  background-image: url('/assets/bg-naruto-mobile.jpg');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+@media (min-width: 768px) {
+  .responsive-site-bg {
+    background-image: url('/assets/bg-konoha-village.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+  }
+}
+
 /* Animated Hidden Leaf Twilight gradient layer */
 @keyframes cosmos-shift {
   0% { background-position: 0% 50%; }

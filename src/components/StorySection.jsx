@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import { EVENT_INFO } from '../config/content';
 import { useInView } from '../hooks/useInView';
@@ -21,8 +21,8 @@ function StatBlock({ target, suffix = '', label, active }) {
 
 export function StorySection() {
   const [ref, inView] = useInView();
-  const [offsetY, setOffsetY] = useState(0);
   const sectionRef = useRef(null);
+  const watermarkRef = useRef(null);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
@@ -31,9 +31,11 @@ export function StorySection() {
       if (raf) return;
       raf = window.requestAnimationFrame(() => {
         const el = sectionRef.current;
-        if (el) {
+        const wm = watermarkRef.current;
+        if (el && wm) {
           const rect = el.getBoundingClientRect();
-          setOffsetY(Math.max(-90, Math.min(90, (rect.top - window.innerHeight * 0.4) * 0.14)));
+          const offsetY = Math.max(-90, Math.min(90, (rect.top - window.innerHeight * 0.4) * 0.14));
+          wm.style.transform = `translate3d(0, ${offsetY}px, 0) rotate(${offsetY * 0.04}deg)`;
         }
         raf = 0;
       });
@@ -57,9 +59,10 @@ export function StorySection() {
     >
       {/* Scroll-parallax watermark kanji */}
       <span
+        ref={watermarkRef}
         aria-hidden="true"
         className="font-kanji-cfg pointer-events-none absolute -left-8 top-12 select-none text-[14rem] font-black leading-none text-rice/[0.045] will-change-transform sm:text-[22rem]"
-        style={{ transform: `translate3d(0, ${offsetY}px, 0) rotate(${offsetY * 0.04}deg)` }}
+        style={{ transform: 'translate3d(0, 0, 0) rotate(0deg)' }}
       >
         火
       </span>
