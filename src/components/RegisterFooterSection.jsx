@@ -296,7 +296,14 @@ export function RegisterFooterSection({
                 <button
                   key={t.key}
                   type="button"
-                  onClick={() => setActiveTab(t.key)}
+                  onClick={() => {
+                    setActiveTab(t.key);
+                    if (t.key === 'pass') {
+                      window.history.replaceState(null, '', '#squad-pass');
+                    } else if (window.location.hash === '#squad-pass' || window.location.hash === '#pass') {
+                      window.history.replaceState(null, '', '#register');
+                    }
+                  }}
                   className={`inline-flex min-h-[46px] items-center gap-2 rounded-full border px-5 font-mono-cfg text-xs font-bold uppercase tracking-wider transition-colors ${
                     active
                       ? 'border-flare bg-flare text-eclipse'
@@ -664,6 +671,18 @@ export function RegisterFooterSection({
                   {item.label}
                 </button>
               ))}
+              <a
+                href="#squad-pass"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setActiveTab('pass');
+                  window.history.replaceState(null, '', '#squad-pass');
+                  onNavigate('register');
+                }}
+                className="font-semibold text-gold hover:text-flare"
+              >
+                Squad Pass Studio
+              </a>
             </div>
             <div className="space-y-3 md:col-span-6 md:text-right">
               <div className="flex flex-wrap items-center gap-2.5 md:justify-end">

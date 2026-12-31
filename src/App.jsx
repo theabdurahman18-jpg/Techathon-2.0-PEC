@@ -25,9 +25,39 @@ export default function App() {
     }
   });
   const isMobile = useMediaQuery('(max-width: 767px)');
-  const [activeId, setActiveId] = useState('home');
-  const [registerTab, setRegisterTab] = useState('qr');
+  const [activeId, setActiveId] = useState(() => {
+    const hash = window.location.hash.toLowerCase();
+    return hash === '#squad-pass' || hash === '#pass' ? 'register' : 'home';
+  });
+  const [registerTab, setRegisterTab] = useState(() => {
+    const hash = window.location.hash.toLowerCase();
+    const params = new URLSearchParams(window.location.search);
+    return hash === '#squad-pass' || hash === '#pass' || params.get('tab') === 'pass'
+      ? 'pass'
+      : 'qr';
+  });
   const [passDomain, setPassDomain] = useState(DOMAINS[0].title);
+
+  // Support direct links to #squad-pass / #pass within the website
+  useEffect(() => {
+    const syncHash = () => {
+      const hash = window.location.hash.toLowerCase();
+      if (hash === '#squad-pass' || hash === '#pass') {
+        setRegisterTab('pass');
+        if (isMobile) {
+          setActiveId('register');
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        } else {
+          window.requestAnimationFrame(() => {
+            document.getElementById('register')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+      }
+    };
+    syncHash();
+    window.addEventListener('hashchange', syncHash);
+    return () => window.removeEventListener('hashchange', syncHash);
+  }, [isMobile]);
 
   useEffect(() => {
     if (isMobile) return undefined;

@@ -355,6 +355,5 @@ export const COORDINATORS = {
   students: [
     { name: 'Datshin Kumar KS', role: 'Overall Coordinator', phone: '7845390496', tel: '7845390496' },
     { name: 'Muhammed M', role: 'Core Coordinator', phone: '7395956186', tel: '7395956186' },
-    { name: 'Neeleash VC', role: 'Core Coordinator', phone: '7395989526', tel: '7395989526' },
   ],
 };
