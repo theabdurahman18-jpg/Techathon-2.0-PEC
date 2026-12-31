@@ -100,7 +100,7 @@ export function VideoTheaterSection() {
         {/* Main Cinema Stage */}
         <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-8">
-            <div className="cinema-cut relative overflow-hidden border border-rice/20 bg-eclipse shadow-[0_28px_80px_rgba(0,0,0,0.75)]">
+            <div className="relative overflow-hidden border border-rice/20 bg-eclipse md:cinema-cut md:shadow-[0_28px_80px_rgba(0,0,0,0.75)]">
               <div className="aspect-video w-full bg-eclipse">
                 <video
                   key={activeReel.src}
