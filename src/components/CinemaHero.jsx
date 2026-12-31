@@ -119,7 +119,7 @@ export function CinemaHero({ onRegister, onWatchReel }) {
     <section
       id="home"
       ref={heroRef}
-      className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden pt-52 pb-20 sm:justify-center md:pt-36 md:pb-24"
+      className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden pt-32 pb-20 sm:justify-center sm:pt-36 sm:pb-24"
     >
       {/* Full-bleed responsive backdrop with smooth scroll parallax */}
       <div
@@ -166,8 +166,37 @@ export function CinemaHero({ onRegister, onWatchReel }) {
           className="max-w-3xl will-change-transform"
           style={{ transform: 'translate3d(0, 0, 0)' }}
         >
-          {/* Tablet & Desktop College, Logo, Department (mobile version is fixed in CinemaNavbar) */}
+          {/* 1. Prathyusha Engineering College + Logo + Department (scrolls naturally in hero) */}
           <div className="flex flex-col items-start">
+            {/* Mobile-only layout: Logo on left, tighter centered college name + divider, department in golden border */}
+            <div className="w-full md:hidden">
+              <div className="mx-auto flex max-w-md items-center justify-center gap-2">
+                <img
+                  src={ASSETS.pecLogo}
+                  alt={EVENT_INFO.college}
+                  width="48"
+                  height="48"
+                  decoding="async"
+                  className="h-12 w-12 shrink-0 rounded-full border border-gold/60 bg-white p-0.5 shadow-[0_0_16px_rgba(245,158,11,0.4)]"
+                />
+                <div className="min-w-0 text-center">
+                  <p className="text-[14px] font-extrabold uppercase leading-snug tracking-[0.07em] text-white drop-shadow-[0_2px_12px_rgba(245,158,11,0.55)]">
+                    {EVENT_INFO.college}
+                  </p>
+                  <div
+                    aria-hidden="true"
+                    className="mx-auto mt-1.5 h-[1px] w-full bg-gradient-to-r from-transparent via-gold/75 to-transparent"
+                  />
+                </div>
+              </div>
+              <div className="mt-2.5 flex w-full justify-center">
+                <p className="rounded-xl border border-gold/65 bg-eclipse/75 px-3.5 py-1.5 text-center text-[11px] font-bold uppercase leading-snug tracking-[0.07em] text-[#FDE68A] shadow-[0_0_18px_rgba(245,158,11,0.22)]">
+                  {EVENT_INFO.department}
+                </p>
+              </div>
+            </div>
+
+            {/* Tablet & Desktop layout (unchanged) */}
             <div className="hidden flex-col items-start md:flex">
               <p className="text-base font-extrabold uppercase leading-tight tracking-[0.09em] text-white drop-shadow-[0_2px_12px_rgba(245,158,11,0.6)] sm:text-xl md:text-2xl">
                 {EVENT_INFO.college}
@@ -185,7 +214,7 @@ export function CinemaHero({ onRegister, onWatchReel }) {
               </p>
             </div>
 
-            <div className="mt-2 inline-flex max-w-full items-center gap-2.5 rounded-full border border-flare/50 bg-eclipse/75 px-4 py-1.5 backdrop-blur-md md:mt-4">
+            <div className="mt-4 inline-flex max-w-full items-center gap-2.5 rounded-full border border-flare/50 bg-eclipse/75 px-4 py-1.5 backdrop-blur-md">
               <span className="relative flex h-2.5 w-2.5 shrink-0">
                 <span className="animate-pulse-beacon absolute inline-flex h-full w-full rounded-full bg-flare" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-flare" />

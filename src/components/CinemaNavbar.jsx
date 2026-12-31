@@ -163,38 +163,6 @@ export function CinemaNavbar({ activeId, onNavigate, onReplayIntro }) {
             />
           </div>
         </header>
-
-        {/* Mobile-only Fixed College & Department Header (homepage only) */}
-        {activeId === 'home' && (
-          <div className="border-b border-gold/25 bg-eclipse/92 px-3 py-2 shadow-[0_6px_20px_rgba(0,0,0,0.55)] md:hidden">
-            <div className="mx-auto max-w-md">
-              <div className="flex items-center justify-center gap-2">
-                <img
-                  src="/assets/pec-logo.png"
-                  alt={EVENT_INFO.college}
-                  width="44"
-                  height="44"
-                  decoding="async"
-                  className="h-11 w-11 shrink-0 rounded-full border border-gold/60 bg-white p-0.5 shadow-[0_0_14px_rgba(245,158,11,0.38)]"
-                />
-                <div className="min-w-0 text-center">
-                  <p className="text-[13px] font-extrabold uppercase leading-tight tracking-[0.06em] text-white drop-shadow-[0_2px_10px_rgba(245,158,11,0.5)]">
-                    {EVENT_INFO.college}
-                  </p>
-                  <div
-                    aria-hidden="true"
-                    className="mx-auto mt-1 h-[1px] w-full bg-gradient-to-r from-transparent via-gold/75 to-transparent"
-                  />
-                </div>
-              </div>
-              <div className="mt-1.5 flex justify-center">
-                <p className="rounded-lg border border-gold/65 bg-obsidian/85 px-3 py-1 text-center text-[10px] font-bold uppercase leading-tight tracking-[0.07em] text-[#FDE68A] shadow-[0_0_14px_rgba(245,158,11,0.18)]">
-                  {EVENT_INFO.department}
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
       </div>
 
       {/* Full-screen Cinematic Mobile Menu */}
