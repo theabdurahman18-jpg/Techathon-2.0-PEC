@@ -11,8 +11,8 @@ const MOBILE_NAV_ITEMS = [
   { id: 'home', label: 'Home', icon: Home },
   { id: 'story', label: 'Story', icon: BookOpen },
   { id: 'cinema', label: 'X26 Media', icon: Film },
-  { id: 'journey', label: 'Machine Journey', icon: Compass },
   { id: 'domains', label: 'Domains', icon: Layers },
+  { id: 'journey', label: 'Machine Journey', icon: Compass },
   { id: 'prizes', label: 'Prizes', icon: Award },
 ];
 

@@ -102,15 +102,10 @@ export function CinemaHero({ onRegister, onWatchReel }) {
       {/* Full-bleed Hidden Leaf Village backdrop with scroll parallax */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-40 blur-sm scale-105 md:hidden"
-        style={{ backgroundImage: "url('/assets/bg-konoha-village.jpg')" }}
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-contain bg-[position:50%_18%] bg-no-repeat will-change-transform md:bg-cover md:bg-center"
+        className="absolute inset-0 bg-cover bg-center will-change-transform"
         style={{
           backgroundImage: "url('/assets/bg-konoha-village.jpg')",
-          transform: `translate3d(0, ${scrollY * 0.28}px, 0) scale(${1 + scrollY * 0.00025})`,
+          transform: `translate3d(0, ${scrollY * 0.28}px, 0) scale(${1.04 + scrollY * 0.00025})`,
         }}
       />
 

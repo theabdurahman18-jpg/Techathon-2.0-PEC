@@ -628,15 +628,6 @@ export function RegisterFooterSection({
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <a
-                href={EVENT_INFO.googleFormUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-flare inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 text-xs font-extrabold uppercase tracking-wider"
-              >
-                <Flame className="h-4 w-4" aria-hidden="true" />
-                <span>Register Now</span>
-              </a>
               <button
                 type="button"
                 onClick={() => onNavigate('home')}
