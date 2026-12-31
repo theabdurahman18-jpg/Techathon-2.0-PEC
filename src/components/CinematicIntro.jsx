@@ -71,6 +71,22 @@ export function CinematicIntro({ onComplete }) {
         exiting ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
+      {/* Mobile ambient orange glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,107,26,0.22),transparent_55%),radial-gradient(ellipse_at_bottom,rgba(220,38,38,0.18),transparent_55%)] md:hidden"
+      />
+
+      {/* Mobile Top Branding */}
+      <div className="pointer-events-none absolute inset-x-0 top-16 z-10 flex flex-col items-center px-6 text-center md:hidden">
+        <span className="font-mono-cfg text-[10px] font-bold uppercase tracking-[0.28em] text-flare">
+          Prathyusha Engineering College
+        </span>
+        <h2 className="font-display-cfg mt-1 text-2xl font-black uppercase tracking-wider text-rice">
+          TECHATHON <span className="text-flare">X 2.0</span>
+        </h2>
+      </div>
+
       <video
         ref={videoRef}
         src="/assets/intro-video.mp4"
@@ -80,8 +96,18 @@ export function CinematicIntro({ onComplete }) {
         preload="auto"
         onEnded={finish}
         onError={finish}
-        className="h-[100dvh] w-screen transform-gpu object-contain md:h-screen md:object-cover md:brightness-[1.04] md:contrast-[1.08] md:saturate-[1.12]"
+        className="relative z-10 w-screen transform-gpu border-y border-flare/30 object-contain shadow-[0_0_40px_rgba(255,107,26,0.2)] md:h-screen md:border-0 md:object-cover md:shadow-none md:brightness-[1.04] md:contrast-[1.08] md:saturate-[1.12]"
       />
+
+      {/* Mobile Bottom Tagline */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-10 z-10 flex flex-col items-center px-6 text-center md:hidden">
+        <p className="font-mono-cfg text-[11px] font-semibold uppercase tracking-[0.2em] text-gold/90">
+          24-Hour National Level Hackathon
+        </p>
+        <p className="mt-1 text-xs text-silver/80">
+          Department of Artificial Intelligence &amp; Data Science
+        </p>
+      </div>
 
       {/* Subtle cinematic vignette */}
       <div
