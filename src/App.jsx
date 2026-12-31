@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { DOMAINS, EVENT_INFO, NAV_ITEMS } from './config/content';
+import { useMediaQuery } from './hooks/useMediaQuery';
 import { CinematicIntro } from './components/CinematicIntro';
 import { CinemaNavbar } from './components/CinemaNavbar';
 import { CinemaHero } from './components/CinemaHero';
@@ -22,11 +23,13 @@ export default function App() {
       return false;
     }
   });
+  const isMobile = useMediaQuery('(max-width: 767px)');
   const [activeId, setActiveId] = useState('home');
   const [registerTab, setRegisterTab] = useState('qr');
   const [passDomain, setPassDomain] = useState(DOMAINS[0].title);
 
   useEffect(() => {
+    if (isMobile) return undefined;
     let raf = 0;
     const onScroll = () => {
       if (raf) return;
@@ -52,15 +55,23 @@ export default function App() {
       window.removeEventListener('scroll', onScroll);
       if (raf) window.cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [isMobile]);
 
-  const handleNavigate = useCallback((id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      if (NAV_ITEMS.some((n) => n.id === id)) setActiveId(id);
-    }
-  }, []);
+  const handleNavigate = useCallback(
+    (id) => {
+      if (isMobile) {
+        setActiveId(id);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        return;
+      }
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (NAV_ITEMS.some((n) => n.id === id)) setActiveId(id);
+      }
+    },
+    [isMobile]
+  );
 
   const handleSelectDomain = useCallback(
     (domainTitle) => {
@@ -103,27 +114,35 @@ export default function App() {
         onReplayIntro={() => setShowIntro(true)}
       />
 
-      <main className="relative z-10">
-        <CinemaHero
-          onRegister={() => {
-            window.open(EVENT_INFO.googleFormUrl, '_blank', 'noopener,noreferrer');
-          }}
-          onWatchReel={() => handleNavigate('cinema')}
-        />
-        <SponsorMarquee />
-        <StorySection />
-        <VideoTheaterSection />
-        <LegacySection />
-        <MissionCardsSection onSelectDomain={handleSelectDomain} />
-        <MissionJourneySection />
-        <PrizesGuildSection />
-        <RegisterFooterSection
-          activeTab={registerTab}
-          setActiveTab={setRegisterTab}
-          passDomain={passDomain}
-          setPassDomain={setPassDomain}
-          onNavigate={handleNavigate}
-        />
+      <main className={`relative z-10 ${isMobile ? 'min-h-[100dvh] pb-20' : ''}`}>
+        {(!isMobile || activeId === 'home') && (
+          <>
+            <CinemaHero
+              onRegister={() => {
+                window.open(EVENT_INFO.googleFormUrl, '_blank', 'noopener,noreferrer');
+              }}
+              onWatchReel={() => handleNavigate('cinema')}
+            />
+            <SponsorMarquee />
+          </>
+        )}
+        {(!isMobile || activeId === 'story') && <StorySection />}
+        {(!isMobile || activeId === 'cinema') && <VideoTheaterSection />}
+        {(!isMobile || activeId === 'legacy') && <LegacySection />}
+        {(!isMobile || activeId === 'domains') && (
+          <MissionCardsSection onSelectDomain={handleSelectDomain} />
+        )}
+        {(!isMobile || activeId === 'journey') && <MissionJourneySection />}
+        {(!isMobile || activeId === 'prizes') && <PrizesGuildSection />}
+        {(!isMobile || activeId === 'register') && (
+          <RegisterFooterSection
+            activeTab={registerTab}
+            setActiveTab={setRegisterTab}
+            passDomain={passDomain}
+            setPassDomain={setPassDomain}
+            onNavigate={handleNavigate}
+          />
+        )}
       </main>
 
       <MobileActionBar onNavigate={handleNavigate} />
