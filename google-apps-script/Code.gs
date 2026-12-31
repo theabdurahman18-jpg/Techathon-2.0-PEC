@@ -77,6 +77,13 @@ const HEADER_ALIASES = {
     'payment status',
     'pass status',
   ],
+  teamCode: [
+    'team code',
+    'team_code',
+    'teamcode',
+    'code',
+    'pass id',
+  ],
 };
 
 const ELIGIBLE_VALUES = new Set([
@@ -300,6 +307,10 @@ function doPost(e) {
       col.memberCount !== undefined && rowData[col.memberCount]
         ? String(rowData[col.memberCount]).trim()
         : String(input.memberCount || '4').trim();
+    var teamCodeOut =
+      col.teamCode !== undefined && rowData[col.teamCode]
+        ? String(rowData[col.teamCode]).trim()
+        : 'TX2-' + String(matchedRow.index).padStart(4, '0');
 
     return jsonResponse({
       ok: true,
@@ -307,7 +318,8 @@ function doPost(e) {
       eligible: true,
       message: 'Registration verified! Your official entry pass is unlocked.',
       record: {
-        passId: 'TX2-' + String(matchedRow.index).padStart(4, '0'),
+        passId: teamCodeOut,
+        teamCode: teamCodeOut,
         squadName: squadOut,
         leaderName: leaderOut,
         email: String(rowData[col.email]).trim(),
@@ -323,4 +335,176 @@ function doPost(e) {
       message: 'Verification error: ' + (err && err.message ? err.message : 'Unknown error'),
     });
   }
+}
+
+function getDomainAbbreviation(domain) {
+  var d = normalizeText(domain);
+  if (!d) return 'GEN';
+  if (d.indexOf('artificial intelligence') !== -1 || d === 'ai') return 'AI';
+  if (d.indexOf('ar / vr') !== -1 || d.indexOf('ar/vr') !== -1 || d === 'arvr') return 'ARVR';
+  if (d.indexOf('sustainab') !== -1) return 'SUS';
+  if (d.indexOf('fintech') !== -1 || d.indexOf('fin-tech') !== -1) return 'FIN';
+  if (d.indexOf('open innovation') !== -1) return 'OI';
+  if (d.indexOf('cyber') !== -1) return 'CS';
+  if (d.indexOf('iot') !== -1 || d.indexOf('internet of things') !== -1) return 'IOT';
+  if (d.indexOf('blockchain') !== -1 || d.indexOf('web3') !== -1) return 'BC';
+  if (d.indexOf('health') !== -1) return 'HC';
+
+  var words = d.replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(Boolean);
+  if (words.length >= 2) {
+    return (words[0].charAt(0) + words[1].charAt(0)).toUpperCase();
+  }
+  return d.replace(/[^a-z0-9]/g, '').slice(0, 3).toUpperCase() || 'GEN';
+}
+
+function getOrAssignTeamCode(sheet, rowIndex, domain) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    var lastCol = sheet.getLastColumn();
+    var headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
+    var col = buildColumnMap(headers);
+    var teamCodeColIdx = col.teamCode;
+
+    if (teamCodeColIdx === undefined) {
+      sheet.insertColumnBefore(1);
+      teamCodeColIdx = 0;
+      sheet.getRange(1, 1).setValue('Team Code');
+      SpreadsheetApp.flush();
+    }
+
+    var existingCell = sheet.getRange(rowIndex, teamCodeColIdx + 1);
+    var existingVal = String(existingCell.getValue() || '').trim();
+    if (existingVal) {
+      return existingVal;
+    }
+
+    var lastRow = sheet.getLastRow();
+    var maxSeq = 0;
+    if (lastRow >= 2) {
+      var codeValues = sheet.getRange(2, teamCodeColIdx + 1, lastRow - 1, 1).getValues();
+      for (var i = 0; i < codeValues.length; i++) {
+        var val = String(codeValues[i][0] || '').trim();
+        var match = val.match(/^TX2\.0:\s*(\d+)-/i);
+        if (match) {
+          var num = parseInt(match[1], 10);
+          if (!isNaN(num) && num > maxSeq) {
+            maxSeq = num;
+          }
+        }
+      }
+    }
+
+    var nextSeq = maxSeq + 1;
+    var seqStr = String(nextSeq).padStart(2, '0');
+    var abbr = getDomainAbbreviation(domain);
+    var teamCode = 'TX2.0: ' + seqStr + '-' + abbr;
+
+    existingCell.setValue(teamCode);
+    SpreadsheetApp.flush();
+    return teamCode;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/**
+ * Automatic Confirmation Email on Google Form Submit
+ *
+ * Setup (one-time in Google Sheets -> Extensions -> Apps Script -> Triggers):
+ *   1. Click "Add Trigger"
+ *   2. Function: sendRegistrationConfirmationOnSubmit
+ *   3. Event source: From spreadsheet
+ *   4. Event type: On form submit
+ */
+function sendRegistrationConfirmationOnSubmit(e) {
+  var sheet = getTargetSheet();
+  var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  var rowValues =
+    e && e.values
+      ? e.values
+      : sheet.getRange(sheet.getLastRow(), 1, 1, sheet.getLastColumn()).getValues()[0];
+
+  var normalizedHeaders = headers.map(function (h) {
+    return normalizeText(h);
+  });
+
+  // Collect leader/form email columns (stop before TEAM MEMBER 1)
+  var memberStartIdx = -1;
+  for (var i = 0; i < normalizedHeaders.length; i++) {
+    if (normalizedHeaders[i].indexOf('team member') === 0) {
+      memberStartIdx = i;
+      break;
+    }
+  }
+  var scanLimit = memberStartIdx === -1 ? normalizedHeaders.length : memberStartIdx;
+
+  var recipients = [];
+  for (var j = 0; j < scanLimit; j++) {
+    if (HEADER_ALIASES.email.indexOf(normalizedHeaders[j]) !== -1) {
+      var addr = String(rowValues[j] || '').trim();
+      if (addr && addr.indexOf('@') !== -1 && recipients.indexOf(addr.toLowerCase()) === -1) {
+        recipients.push(addr.toLowerCase());
+      }
+    }
+  }
+
+  if (recipients.length === 0) return;
+
+  var col = buildColumnMap(headers);
+  var squadName =
+    col.squadName !== undefined && rowValues[col.squadName]
+      ? String(rowValues[col.squadName]).trim()
+      : 'Your Squad';
+  var leaderName =
+    col.leaderName !== undefined && rowValues[col.leaderName]
+      ? String(rowValues[col.leaderName]).trim()
+      : 'Team Lead';
+  var domain =
+    col.domain !== undefined && rowValues[col.domain]
+      ? String(rowValues[col.domain]).trim()
+      : 'Selected Domain';
+  var rowIndex = e && e.range ? e.range.getRow() : sheet.getLastRow();
+  var teamCode = getOrAssignTeamCode(sheet, rowIndex, domain);
+
+  var subject = 'TECHATHON X 2.0 — Registration Confirmed (' + squadName + ' | ' + teamCode + ')';
+  var body =
+    'Dear ' +
+    leaderName +
+    ',\n\n' +
+    'Greetings from the TECHATHON X 2.0 Organizing Committee!\n\n' +
+    'Congratulations! 🎉\n\n' +
+    "We are pleased to inform you that your team's registration for TECHATHON X 2.0, a 24-Hour National-Level Hackathon organized by the Department of Artificial Intelligence and Data Science, Prathyusha Engineering College, has been successfully confirmed.\n\n" +
+    'Registration Details\n\n' +
+    'Team Code: ' + teamCode + '\n\n' +
+    'Team Name: ' + squadName + '\n\n' +
+    'Team Leader: ' + leaderName + '\n\n' +
+    'Selected Domain: ' + domain + '\n\n' +
+    'Event: TECHATHON X 2.0\n\n' +
+    'Registration Verification & Entry Pass\n\n' +
+    'All registered teams are requested to visit the official TECHATHON X 2.0 website and navigate to the Squad Pass Studio section.\n\n' +
+    'Through this section, you can:\n\n' +
+    "- Verify your team's registration details.\n" +
+    '- Confirm your selected domain and team information.\n' +
+    '- Generate your official hackathon entry pass.\n\n' +
+    'Official Website: [TECHATHON X 2.0 Website Link]\n\n' +
+    'Important Instructions\n\n' +
+    '1. Verify that all team details are correct.\n' +
+    '2. Generate your official entry pass through the website.\n' +
+    '3. Keep your entry pass ready for the event.\n' +
+    '4. Stay connected with official communication channels for further updates.\n\n' +
+    'We look forward to welcoming your team to TECHATHON X 2.0!\n\n' +
+    'Get ready to innovate, collaborate and build something extraordinary. Wishing your team the very best! 🚀\n\n' +
+    'Best Regards,\n\n' +
+    'TECHATHON X 2.0 Organizing Committee\n' +
+    'Department of Artificial Intelligence and Data Science\n' +
+    'Prathyusha Engineering College';
+
+  recipients.forEach(function (email) {
+    MailApp.sendEmail({
+      to: email,
+      subject: subject,
+      body: body,
+    });
+  });
 }

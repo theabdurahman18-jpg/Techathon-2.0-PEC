@@ -154,9 +154,10 @@
   animation: orb-drift 14s ease-in-out infinite;
 }
 
-/* Dramatic angled cinema card bevel */
+/* Clean rounded cinema card frame (prevents clipped border corners) */
 .cinema-cut {
-  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+  border-radius: 1rem;
+  overflow: hidden;
 }
 
 /* Radiant molten gold-crimson CTA button */

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { DOMAINS, NAV_ITEMS } from './config/content';
+import { DOMAINS, EVENT_INFO, NAV_ITEMS } from './config/content';
 import { CinematicIntro } from './components/CinematicIntro';
 import { CinemaNavbar } from './components/CinemaNavbar';
 import { CinemaHero } from './components/CinemaHero';
@@ -11,14 +11,13 @@ import { MissionCardsSection } from './components/MissionCardsSection';
 import { MissionJourneySection } from './components/MissionJourneySection';
 import { PrizesGuildSection } from './components/PrizesGuildSection';
 import { RegisterFooterSection } from './components/RegisterFooterSection';
-import { ScrollWindowHUD } from './components/ScrollWindowHUD';
 import { ScrollMotionLayer } from './components/ScrollMotionLayer';
 import { MobileActionBar } from './components/MobileActionBar';
 
 export default function App() {
   const [showIntro, setShowIntro] = useState(() => {
     try {
-      return sessionStorage.getItem('konoha_battle_intro_v3') !== '1';
+      return sessionStorage.getItem('techathon_x2_intro_seen') !== '1';
     } catch {
       return false;
     }
@@ -107,8 +106,7 @@ export default function App() {
       <main className="relative z-10">
         <CinemaHero
           onRegister={() => {
-            setRegisterTab('qr');
-            handleNavigate('register');
+            window.open(EVENT_INFO.googleFormUrl, '_blank', 'noopener,noreferrer');
           }}
           onWatchReel={() => handleNavigate('cinema')}
         />
@@ -128,7 +126,6 @@ export default function App() {
         />
       </main>
 
-      <ScrollWindowHUD activeId={activeId} onNavigate={handleNavigate} />
       <MobileActionBar onNavigate={handleNavigate} />
     </div>
   );

@@ -27,17 +27,21 @@ export const EVENT_INFO = {
   tagline: 'Step Into The Hidden Leaf Village.',
   motto: 'Ideate. Develop. Deploy.',
   closingTagline: 'Showcase Your Talent. Win Big!',
-  squadLimits: '2–4 Members',
+  squadLimits: '2–3 Members',
   venueShort: 'Venue Details Will Be Announced Soon',
   address: 'Prathyusha Engineering College, Poonamallee-Thiruvallur Road, Tamil Nadu 602025',
   mapsUrl: 'https://maps.app.goo.gl/pQz1anqmFB9tgDjJA',
-  contactEmail: 'Coming Soon — Official Email',
-  registrationFee: 'Will Be Announced Soon',
+  contactEmail: '',
+  whatsappGroupUrl: 'https://chat.whatsapp.com/JsjLzazLOwAHy8Qkf3Hyx9?s=sh&p=a&iam=2',
+  instagramUrl: 'https://www.instagram.com/techathonx_2.0?utm_source=qr&evlk=MjM2c29yN3RyenY0',
+  registrationFee: '₹400 per Team',
   registrationDeadline: 'Will Be Announced Soon',
+  googleFormUrl:
+    'https://docs.google.com/forms/d/e/1FAIpQLSfsMrDkbu2yRgmGx0qnN9wTh-Tr-XuV-_Tr7_dxS4BNyqw9ow/viewform?usp=header',
   enquiryEndpoint: '', // Optional: paste FormSubmit/API URL for live email sending
   googleSheetCsvUrl:
     'https://docs.google.com/spreadsheets/d/1n4P9I4AXTji-firgAt8BlHhThfWEh7plCZwNDTRL6EY/export?format=csv&gid=1556703749',
-  passVerificationEndpoint: '', // Optional: Apps Script Web App URL (overrides direct CSV if set)
+  passVerificationEndpoint: 'https://script.google.com/macros/s/AKfycbx94QxVsF0tdFZRQ4hBBPL9I5xwUL4QTuRrC7tMqctbzes2VAgdWubASJjk7DbXb6g/exec',
 };
 
 export const ASSETS = {
@@ -70,7 +74,7 @@ export const VIDEO_REELS = [
     title: "TECHATHON X'26 Highlights",
     subtitle: 'Relive the energy, builders, and breakthrough moments from our 2026 edition',
     duration: 'Official Event Film',
-    src: 'https://techathonx2k26-pec.vercel.app/videos/vid1.mp4',
+    src: '/assets/techathon-highlights-2026.mp4',
     poster: '/partners/poster-2026.png',
     useInstrumentalMusic: false,
   },
@@ -81,7 +85,6 @@ export const PARTNER_LOGOS_ROW_1 = [
   { name: 'Devfolio', src: '/partners/devfolio.png' },
   { name: 'ETHIndia', src: '/partners/ethindia.png' },
   { name: 'Polygon', src: '/partners/polygon.png' },
-  { name: 'Manapaisa', src: '/partners/manapaisa.jpeg' },
   { name: 'Google Developer Groups', src: '/partners/gdg.png' },
   { name: 'IEEE', src: '/partners/ieee.png' },
   { name: 'DeepAI', src: '/partners/deepai.png' },
@@ -114,7 +117,7 @@ export const NAV_ITEMS = [
 export const ANNOUNCEMENTS = [
   'THE GATES OF KONOHA ARE OPEN — TECHATHON X 2.0 REGISTRATIONS LIVE',
   'FEBRUARY 25 & 26, 2027 • 24-HOUR NATIONAL LEVEL HACKATHON',
-  '6 ELEMENTAL MISSION DOMAINS • SQUAD SIZE: 2–4 SHINOBI',
+  '6 ELEMENTAL MISSION DOMAINS • SQUAD SIZE: 2–3 SHINOBI',
   "WATCH ACTUAL TECHATHON X'26 & CAMPUS FILMS BELOW",
   'TROPHIES • INTERNSHIPS • TECHNICAL KITS • CERTIFICATES',
   'PRATHYUSHA ENGINEERING COLLEGE • DEPT. OF AI & DS',
@@ -141,11 +144,6 @@ export const LEGACY_COPY = {
       title: 'National Community Spirit',
       tag: 'INTER-COLLEGIATE',
       desc: 'Multidisciplinary teams from colleges collaborated, pitched live prototypes, and competed for trophies and internships.',
-    },
-    {
-      title: 'Powered By Ecosystem Partners',
-      tag: 'SPONSORS & BODIES',
-      desc: 'Backed by institutional chapters, developer communities, and sponsors including Manapaisa, IEEE, GDG, IIC, and IDEA Lab.',
     },
   ],
 };
@@ -295,7 +293,6 @@ export const PRIZES = [
     label: 'RUNNERS UP',
     shinobiRank: 'JONIN HONORS',
     reward: 'Certificate of Merit & Technical Kits',
-    cash: 'Cash Prize Coming Soon',
     color: '#A3B0C2',
     featured: false,
   },
@@ -313,7 +310,6 @@ export const PRIZES = [
     label: '3RD PLACE',
     shinobiRank: 'CHUNIN HONORS',
     reward: 'Certificate of Merit & Goodies',
-    cash: 'Cash Prize Coming Soon',
     color: '#E6B34B',
     featured: false,
   },
@@ -335,7 +331,7 @@ export const GUILD_MEMBERS = {
 };
 
 export const RULES = [
-  { code: 'I', title: 'Squad Size', text: 'Each squad must strictly consist of 2 to 4 members, including the Squad Leader. One participant per squad.' },
+  { code: 'I', title: 'Squad Size', text: 'Each squad must strictly consist of 2 to 3 members, including the Squad Leader. One participant per squad.' },
   { code: 'II', title: 'Eligibility & ID', text: 'Open to undergraduate and postgraduate students across India (final rules will be announced in the official brochure). Valid college ID card is mandatory.' },
   { code: 'III', title: 'Problem Statements', text: 'Official problem statements are revealed at event commencement across all six mission domains.' },
   { code: 'IV', title: 'Originality', text: 'All prototypes must be built during the 24-hour window. Open-source libraries are allowed with credit. Plagiarism results in disqualification.' },
@@ -344,9 +340,9 @@ export const RULES = [
 ];
 
 export const FAQS = [
-  { q: 'Who can join TECHATHON X 2.0?', a: 'Undergraduate and postgraduate students from recognized colleges across India in teams of 2 to 4 members.' },
+  { q: 'Who can join TECHATHON X 2.0?', a: 'Undergraduate and postgraduate students from recognized colleges across India in teams of 2 to 3 members.' },
   { q: 'Are meals and refreshments provided?', a: 'Yes! Following our 24-hour tradition, lunch, dinner, breakfast, and periodic refreshments are planned across both days.' },
-  { q: 'What is the registration fee?', a: 'Registration fee and shortlisting details will be confirmed in the official 2027 brochure [To Be Announced].' },
+  { q: 'What is the registration fee?', a: 'The registration fee is ₹400 per team.' },
   { q: 'What should our squad bring?', a: 'Valid college ID cards, laptops, chargers, extension cords, hardware kits if needed, and your best problem-solving mindset.' },
   { q: 'Can we start coding early?', a: 'No — pre-built projects are prohibited. All development happens during the official 24-hour hackathon sprint.' },
 ];
@@ -358,6 +354,7 @@ export const COORDINATORS = {
   ],
   students: [
     { name: 'Datshin Kumar KS', role: 'Overall Coordinator', phone: '7845390496', tel: '7845390496' },
-    { name: 'Muhammed M', role: 'Overall Coordinator', phone: '7395956186', tel: '7395956186' },
+    { name: 'Muhammed M', role: 'Core Coordinator', phone: '7395956186', tel: '7395956186' },
+    { name: 'Neeleash VC', role: 'Core Coordinator', phone: '7395989526', tel: '7395989526' },
   ],
 };

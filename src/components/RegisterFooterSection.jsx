@@ -7,10 +7,12 @@ import {
   Flame,
   IdCard,
   Image as ImageIcon,
+  Instagram,
   Loader2,
   Lock,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
   QrCode,
   Send,
@@ -63,14 +65,14 @@ function downloadPassPng({ squadName, leaderName, domain, memberCount, passId })
 
   ctx.fillStyle = '#DC2626';
   ctx.font = 'bold 15px monospace';
-  ctx.fillText('SQUAD NAME', 66, 286);
+  ctx.fillText('TEAM NAME', 66, 286);
   ctx.fillStyle = '#F8F4EC';
   ctx.font = 'bold 38px sans-serif';
   ctx.fillText((squadName || 'TEAM KONOHA').toUpperCase().slice(0, 26), 66, 330);
 
   ctx.fillStyle = '#FF9F1C';
   ctx.font = 'bold 15px monospace';
-  ctx.fillText('SQUAD LEADER', 66, 394);
+  ctx.fillText('TEAM LEADER', 66, 394);
   ctx.fillStyle = '#F8F4EC';
   ctx.font = 'bold 26px sans-serif';
   ctx.fillText((leaderName || 'SHINOBI LEAD').toUpperCase().slice(0, 24), 66, 430);
@@ -111,13 +113,12 @@ export function RegisterFooterSection({
   const [leaderName, setLeaderName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [memberCount, setMemberCount] = useState('4');
+  const [memberCount, setMemberCount] = useState('3');
   const [verification, setVerification] = useState({
     status: 'idle', // 'idle' | 'loading' | 'verified' | 'error'
     message: '',
     record: null,
   });
-  const [enquiryMsg, setEnquiryMsg] = useState('');
   const [posterOpen, setPosterOpen] = useState(false);
   const [ref, inView] = useInView();
 
@@ -181,32 +182,6 @@ export function RegisterFooterSection({
       window.removeEventListener('keydown', onKey);
     };
   }, [posterOpen]);
-
-  const handleEnquiry = async (e) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    if (!EVENT_INFO.enquiryEndpoint) {
-      setEnquiryMsg(
-        'Saved in preview mode! Add your live FormSubmit/API URL in src/config/content.js (EVENT_INFO.enquiryEndpoint) to send real emails.'
-      );
-      form.reset();
-      return;
-    }
-    try {
-      const res = await fetch(EVENT_INFO.enquiryEndpoint, {
-        method: 'POST',
-        body: new FormData(form),
-      });
-      setEnquiryMsg(
-        res.ok
-          ? 'Message sent! The organizing council will respond shortly.'
-          : 'Unable to send right now. Please reach out to our coordinators.'
-      );
-      if (res.ok) form.reset();
-    } catch {
-      setEnquiryMsg('Network error. Please try again.');
-    }
-  };
 
   return (
     <>
@@ -314,7 +289,6 @@ export function RegisterFooterSection({
             {[
               { key: 'qr', label: 'Official QR Seal', icon: QrCode },
               { key: 'pass', label: 'Squad Pass Studio', icon: IdCard },
-              { key: 'enquiry', label: 'Direct Enquiry', icon: Mail },
             ].map((t) => {
               const Icon = t.icon;
               const active = activeTab === t.key;
@@ -349,7 +323,7 @@ export function RegisterFooterSection({
                   <ul className="mt-6 space-y-4 text-sm text-rice/85 sm:text-base">
                     <li className="flex gap-3">
                       <span className="font-mono-cfg font-bold text-flare">01</span>
-                      <span>Form a squad of 2–4 members and pick your mission scroll.</span>
+                      <span>Form a squad of 2–3 members and pick your mission scroll.</span>
                     </li>
                     <li className="flex gap-3">
                       <span className="font-mono-cfg font-bold text-flare">02</span>
@@ -375,16 +349,14 @@ export function RegisterFooterSection({
                     <div className="mb-3 font-mono-cfg text-[10px] font-bold uppercase tracking-[0.2em] text-flare">
                       SCAN TO REGISTER
                     </div>
-                    <div className="rounded-xl bg-rice p-3">
-                      <img
-                        src={ASSETS.googleFormQr}
-                        alt="TECHATHON X 2.0 Google Form QR Code"
-                        width="192"
-                        height="192"
-                        loading="lazy"
-                        className="mx-auto h-48 w-48 object-contain"
-                      />
-                    </div>
+                    <img
+                      src={ASSETS.googleFormQr}
+                      alt="TECHATHON X 2.0 Google Form QR Code"
+                      width="192"
+                      height="192"
+                      loading="lazy"
+                      className="mx-auto h-48 w-48 rounded-lg object-contain"
+                    />
                   </div>
                 </div>
               </div>
@@ -409,7 +381,7 @@ export function RegisterFooterSection({
                       setSquadName(e.target.value);
                       resetVerification();
                     }}
-                    placeholder="Squad Name (as submitted in Google Form)"
+                    placeholder="Team Name (as submitted in Google Form)"
                     maxLength={40}
                     className="min-h-[48px] w-full rounded-lg border border-rice/20 bg-eclipse px-4 text-sm text-rice focus:border-flare focus:outline-none"
                   />
@@ -421,7 +393,7 @@ export function RegisterFooterSection({
                       setLeaderName(e.target.value);
                       resetVerification();
                     }}
-                    placeholder="Squad Leader Name"
+                    placeholder="Team Leader Name"
                     maxLength={40}
                     className="min-h-[48px] w-full rounded-lg border border-rice/20 bg-eclipse px-4 text-sm text-rice focus:border-flare focus:outline-none"
                   />
@@ -468,6 +440,7 @@ export function RegisterFooterSection({
                       }}
                       className="min-h-[48px] rounded-lg border border-rice/20 bg-eclipse px-3 text-sm text-rice focus:border-flare focus:outline-none"
                     >
+                      <option value="1">1</option>
                       <option value="2">2</option>
                       <option value="3">3</option>
                       <option value="4">4</option>
@@ -550,7 +523,7 @@ export function RegisterFooterSection({
                       </div>
                       <div className="mt-7 border-l-4 border-flare pl-4">
                         <div className="font-mono-cfg text-[10px] uppercase tracking-widest text-silver">
-                          Squad Name
+                          Team Name
                         </div>
                         <div className="font-display-cfg break-words text-3xl uppercase text-rice">
                           {verification.record.squadName}
@@ -594,68 +567,42 @@ export function RegisterFooterSection({
               </div>
             )}
 
-            {activeTab === 'enquiry' && (
-              <form onSubmit={handleEnquiry} className="mx-auto max-w-2xl space-y-4">
-                <h3 className="font-display-cfg text-3xl text-rice">DIRECT ENQUIRY</h3>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <input
-                    name="name"
-                    required
-                    placeholder="Full Name"
-                    className="min-h-[48px] w-full rounded-lg border border-rice/20 bg-eclipse px-4 text-sm text-rice focus:border-flare focus:outline-none"
-                  />
-                  <input
-                    name="email"
-                    type="email"
-                    required
-                    placeholder="Email Address"
-                    className="min-h-[48px] w-full rounded-lg border border-rice/20 bg-eclipse px-4 text-sm text-rice focus:border-flare focus:outline-none"
-                  />
-                </div>
-                <textarea
-                  name="message"
-                  rows={4}
-                  required
-                  placeholder="How can our council help your squad?"
-                  className="w-full rounded-lg border border-rice/20 bg-eclipse p-4 text-sm text-rice focus:border-flare focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  className="btn-flare inline-flex min-h-[50px] items-center gap-2 rounded-full px-8 text-xs font-extrabold uppercase tracking-wider"
-                >
-                  <Send className="h-4 w-4" aria-hidden="true" />
-                  <span>Send Message</span>
-                </button>
-                {enquiryMsg && (
-                  <p className="flex items-start gap-2 rounded-lg border border-chakra/40 bg-chakra/10 p-3 text-xs text-rice sm:text-sm">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-chakra" />
-                    <span>{enquiryMsg}</span>
-                  </p>
-                )}
-              </form>
-            )}
           </div>
 
           {/* Coordinators Strip */}
           <div className="mt-10 grid gap-4 md:grid-cols-2">
-            {COORDINATORS.students.map((c) => (
-              <a
-                key={c.name}
-                href={`tel:${c.tel}`}
-                className="glass-cinema flex items-center justify-between gap-4 rounded-xl p-5 transition-colors hover:border-flare"
-              >
-                <div>
-                  <div className="font-mono-cfg text-[10px] font-bold uppercase tracking-widest text-gold">
-                    {c.role}
+            {COORDINATORS.students.map((c) =>
+              c.phone ? (
+                <a
+                  key={c.name}
+                  href={`tel:${c.tel}`}
+                  className="glass-cinema flex items-center justify-between gap-4 rounded-xl p-5 transition-colors hover:border-flare"
+                >
+                  <div>
+                    <div className="font-mono-cfg text-[10px] font-bold uppercase tracking-widest text-gold">
+                      {c.role}
+                    </div>
+                    <div className="mt-0.5 text-lg font-bold text-rice">{c.name}</div>
+                    <div className="text-sm font-semibold text-flare">{c.phone}</div>
                   </div>
-                  <div className="mt-0.5 text-lg font-bold text-rice">{c.name}</div>
-                  <div className="text-sm font-semibold text-flare">{c.phone}</div>
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-flare/15 text-flare">
+                    <Phone className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                </a>
+              ) : (
+                <div
+                  key={c.name}
+                  className="glass-cinema flex items-center justify-between gap-4 rounded-xl p-5"
+                >
+                  <div>
+                    <div className="font-mono-cfg text-[10px] font-bold uppercase tracking-widest text-gold">
+                      {c.role}
+                    </div>
+                    <div className="mt-0.5 text-lg font-bold text-rice">{c.name}</div>
+                  </div>
                 </div>
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-flare/15 text-flare">
-                  <Phone className="h-5 w-5" aria-hidden="true" />
-                </span>
-              </a>
-            ))}
+              )
+            )}
           </div>
         </div>
       </section>
@@ -673,14 +620,15 @@ export function RegisterFooterSection({
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => onNavigate('register')}
+              <a
+                href={EVENT_INFO.googleFormUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="btn-flare inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 text-xs font-extrabold uppercase tracking-wider"
               >
                 <Flame className="h-4 w-4" aria-hidden="true" />
                 <span>Register Now</span>
-              </button>
+              </a>
               <button
                 type="button"
                 onClick={() => onNavigate('home')}
@@ -718,10 +666,27 @@ export function RegisterFooterSection({
                 </button>
               ))}
             </div>
-            <div className="space-y-1.5 md:col-span-6 md:text-right">
-              <p className="inline-flex items-center gap-1.5 md:justify-end">
-                <Mail className="h-3.5 w-3.5 text-flare" /> {EVENT_INFO.contactEmail}
-              </p>
+            <div className="space-y-3 md:col-span-6 md:text-right">
+              <div className="flex flex-wrap items-center gap-2.5 md:justify-end">
+                <a
+                  href={EVENT_INFO.whatsappGroupUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-emerald-400/50 bg-emerald-500/15 px-4 py-2 font-mono-cfg text-[11px] font-bold uppercase tracking-wider text-emerald-300 shadow-[0_0_16px_rgba(16,185,129,0.2)] transition-all hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-emerald-500/25 hover:text-white"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Join WhatsApp</span>
+                </a>
+                <a
+                  href={EVENT_INFO.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-flare/60 bg-flare/15 px-4 py-2 font-mono-cfg text-[11px] font-bold uppercase tracking-wider text-flare shadow-[0_0_16px_rgba(255,107,26,0.2)] transition-all hover:-translate-y-0.5 hover:border-flare hover:bg-flare/25 hover:text-white"
+                >
+                  <Instagram className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Follow Instagram</span>
+                </a>
+              </div>
               <p className="flex items-start gap-1.5 md:justify-end">
                 <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-chakra" /> {EVENT_INFO.address}
               </p>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Compass, Flame } from 'lucide-react';
+import { EVENT_INFO } from '../config/content';
 
 export function MobileActionBar({ onNavigate }) {
   const [show, setShow] = useState(false);
@@ -27,14 +28,15 @@ export function MobileActionBar({ onNavigate }) {
           <Compass className="h-4 w-4 text-chakra" aria-hidden="true" />
           <span>Missions</span>
         </button>
-        <button
-          type="button"
-          onClick={() => onNavigate('register')}
+        <a
+          href={EVENT_INFO.googleFormUrl}
+          target="_blank"
+          rel="noopener noreferrer"
           className="btn-flare inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider"
         >
           <Flame className="h-4 w-4" aria-hidden="true" />
           <span>Register</span>
-        </button>
+        </a>
       </div>
     </div>
   );

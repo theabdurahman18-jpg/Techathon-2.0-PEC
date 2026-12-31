@@ -1,197 +1,123 @@
-import { useCallback, useEffect, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
-import { ASSETS, EVENT_INFO } from '../config/content';
+import { useEffect, useRef, useState } from 'react';
+import { FastForward, Volume2, VolumeX } from 'lucide-react';
 
-/**
- * TECHATHON X 2.0 Official Scroll Logo
- */
-export function ShinobiEclipseMark({ className = 'h-10 w-auto' }) {
+export function ShinobiEclipseMark({ className = 'h-12 w-auto' }) {
   return (
     <img
-      src={ASSETS.techathonLogo}
+      src="/assets/techathon-logo.webp"
       alt="TECHATHON X 2.0"
-      className={`${className} object-contain select-none`}
+      className={className}
     />
   );
 }
 
-/**
- * Opening Naruto vs Sasuke Rasengan-Chidori battle animation that automatically
- * transitions into the Hidden Leaf Village website.
- */
 export function CinematicIntro({ onComplete }) {
-  const [phase, setPhase] = useState('dash'); // 'dash' -> 'impact' -> 'opening'
+  const videoRef = useRef(null);
+  const [exiting, setExiting] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
 
-  const triggerEnter = useCallback(() => {
-    setPhase((prev) => {
-      if (prev === 'opening') return prev;
-      try {
-        sessionStorage.setItem('konoha_battle_intro_v3', '1');
-      } catch {
-        // Ignore storage failures
-      }
-      window.setTimeout(() => {
-        document.body.style.overflow = '';
-        onComplete();
-      }, 950);
-      return 'opening';
-    });
-  }, [onComplete]);
+  const finish = () => {
+    if (exiting) return;
+    setExiting(true);
+    try {
+      sessionStorage.setItem('techathon_x2_intro_seen', '1');
+    } catch {
+      // ignore storage errors
+    }
+    window.setTimeout(() => {
+      onComplete();
+    }, 500);
+  };
 
   useEffect(() => {
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      finish();
+      return;
+    }
 
-    const impactTimer = window.setTimeout(() => setPhase((p) => (p === 'dash' ? 'impact' : p)), 1050);
-    const enterTimer = window.setTimeout(() => triggerEnter(), 3300);
+    const vid = videoRef.current;
+    if (!vid) return;
 
-    const onKey = (e) => {
-      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
-        triggerEnter();
-      }
-    };
-    window.addEventListener('keydown', onKey);
+    vid.muted = false;
+    vid.volume = 1.0;
+    const playPromise = vid.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        // Browser blocked unmuted autoplay: fall back to muted autoplay & show Sound toggle
+        vid.muted = true;
+        setIsMuted(true);
+        vid.play().catch(() => {});
+      });
+    }
+  }, []);
 
-    return () => {
-      window.clearTimeout(impactTimer);
-      window.clearTimeout(enterTimer);
-      document.body.style.overflow = prev || '';
-      window.removeEventListener('keydown', onKey);
-    };
-  }, [triggerEnter]);
-
-  const opening = phase === 'opening';
-  const impacted = phase === 'impact' || opening;
+  const toggleSound = () => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    const nextMuted = !vid.muted;
+    vid.muted = nextMuted;
+    if (!nextMuted) {
+      vid.volume = 1.0;
+      vid.play().catch(() => {});
+    }
+    setIsMuted(nextMuted);
+  };
 
   return (
     <div
       role="dialog"
-      aria-modal="true"
-      aria-label="TECHATHON X 2.0 Naruto vs Sasuke Opening Battle"
-      className="fixed inset-0 z-[100] overflow-hidden bg-eclipse"
+      aria-label="TECHATHON X 2.0 Opening Video"
+      className={`fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#161013] transition-opacity duration-500 ${
+        exiting ? 'opacity-0 pointer-events-none' : 'opacity-100'
+      }`}
     >
-      {/* Twin sliding Hidden Leaf Village gate doors */}
-      <div
-        aria-hidden="true"
-        className={`absolute inset-y-0 left-0 w-1/2 border-r border-flare/30 bg-eclipse ${
-          opening ? 'gate-left-exit' : ''
-        }`}
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, rgba(20,14,16,0.45), rgba(20,14,16,0.28)), url('/assets/bg-konoha-village.jpg')",
-          backgroundSize: '200% 100%',
-          backgroundPosition: 'left center',
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className={`absolute inset-y-0 right-0 w-1/2 border-l border-flare/30 bg-eclipse ${
-          opening ? 'gate-right-exit' : ''
-        }`}
-        style={{
-          backgroundImage:
-            "linear-gradient(to left, rgba(20,14,16,0.45), rgba(20,14,16,0.28)), url('/assets/bg-konoha-village.jpg')",
-          backgroundSize: '200% 100%',
-          backgroundPosition: 'right center',
-        }}
+      <video
+        ref={videoRef}
+        src="/assets/intro-video.mp4"
+        autoPlay
+        playsInline
+        webkit-playsinline="true"
+        preload="auto"
+        onEnded={finish}
+        onError={finish}
+        className="h-[100dvh] w-screen transform-gpu object-contain md:h-screen md:object-cover md:brightness-[1.04] md:contrast-[1.08] md:saturate-[1.12]"
       />
 
-      {/* Battle arena stage */}
+      {/* Subtle cinematic vignette */}
       <div
-        className={`relative z-10 flex h-full w-full flex-col items-center justify-center px-4 transition-opacity duration-300 ${
-          opening ? 'pointer-events-none opacity-0' : 'opacity-100'
-        } ${impacted && !opening ? 'animate-battle-shake' : ''}`}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_58%,rgba(0,0,0,0.55)_100%)]"
+      />
+
+      {/* Sound Toggle */}
+      <button
+        type="button"
+        onClick={toggleSound}
+        aria-label={isMuted ? 'Unmute intro video' : 'Mute intro video'}
+        className="fixed left-3 top-[max(0.75rem,env(safe-area-inset-top))] z-20 inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/70 px-3.5 py-2 font-mono-cfg text-[11px] font-bold uppercase tracking-wider text-rice backdrop-blur-md transition-colors hover:border-flare hover:text-flare sm:left-5 sm:top-5 sm:px-4 sm:text-xs"
       >
-        {/* Top event badge */}
-        <p className="font-kanji-cfg relative z-20 mb-3 text-center text-xs font-bold tracking-[0.4em] text-gold drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] sm:text-sm">
-          木ノ葉隠れの里 • {EVENT_INFO.shortDates}
-        </p>
+        {isMuted ? (
+          <>
+            <VolumeX className="h-3.5 w-3.5 text-flare" aria-hidden="true" />
+            <span>Tap for Sound</span>
+          </>
+        ) : (
+          <>
+            <Volume2 className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+            <span>Sound On</span>
+          </>
+        )}
+      </button>
 
-        {/* Naruto vs Sasuke Clash Arena */}
-        <div className="relative flex w-full max-w-5xl items-center justify-center">
-          {/* Naruto (Left -> Right Rasengan lunge) */}
-          <div className="animate-naruto-dash relative z-10 -mr-10 flex items-center sm:-mr-16">
-            <div
-              aria-hidden="true"
-              className="absolute inset-4 rounded-full bg-flare/35 blur-3xl"
-            />
-            <img
-              src="/assets/naruto.webp"
-              alt="Naruto Rasengan"
-              className="relative h-56 w-auto object-contain drop-shadow-[0_0_28px_rgba(255,159,28,0.65)] sm:h-80 md:h-96"
-            />
-          </div>
-
-          {/* Center Rasengan × Chidori Impact Flash */}
-          {impacted && (
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2"
-            >
-              <div className="animate-clash-flash h-40 w-40 rounded-full bg-gradient-to-r from-flare via-rice to-chakra opacity-80 blur-xl sm:h-56 sm:w-56" />
-              <img
-                src="/assets/rasengan.webp"
-                alt=""
-                className="animate-rasengan-spin absolute left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 object-contain brightness-125 drop-shadow-[0_0_35px_rgba(56,189,248,0.95)] sm:h-32 sm:w-32"
-              />
-            </div>
-          )}
-
-          {/* Sasuke (Right -> Left Chidori lunge) */}
-          <div className="animate-sasuke-dash relative z-10 -ml-10 flex items-center sm:-ml-16">
-            <div
-              aria-hidden="true"
-              className="absolute inset-4 rounded-full bg-chakra/35 blur-3xl"
-            />
-            <img
-              src="/assets/sasuke.webp"
-              alt="Sasuke Chidori"
-              className="relative h-56 w-auto object-contain drop-shadow-[0_0_28px_rgba(56,189,248,0.75)] sm:h-80 md:h-96"
-            />
-          </div>
-        </div>
-
-        {/* Scroll Logo Reveal on Impact */}
-        <div
-          className={`relative z-20 -mt-6 text-center transition-all duration-500 sm:-mt-10 ${
-            impacted ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-4 scale-95 opacity-0'
-          }`}
-        >
-          <img
-            src={ASSETS.techathonLogo}
-            alt="TECHATHON X 2.0"
-            className="mx-auto h-auto w-[min(86vw,420px)] object-contain drop-shadow-[0_14px_34px_rgba(0,0,0,0.85)]"
-          />
-          <div className="mt-4 flex items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={triggerEnter}
-              className="btn-flare group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full px-7 text-xs font-extrabold uppercase tracking-[0.16em] sm:text-sm"
-            >
-              <span>ENTER THE VILLAGE</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Chakra shockwave burst when transitioning into the website */}
-      {opening && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-30 flex items-center justify-center overflow-hidden"
-        >
-          <span className="animate-chakra-shockwave absolute h-40 w-40 rounded-full border-4 border-chakra shadow-[0_0_60px_rgba(56,189,248,0.85)]" />
-          <img
-            src="/assets/rasengan.webp"
-            alt=""
-            className="animate-rasengan-burst h-48 w-48 object-contain brightness-125 drop-shadow-[0_0_45px_rgba(56,189,248,0.95)]"
-          />
-          <span className="font-kanji-cfg absolute text-2xl font-black tracking-[0.4em] text-rice drop-shadow-[0_0_24px_rgba(56,189,248,0.95)] sm:text-4xl">
-            開門
-          </span>
-        </div>
-      )}
+      {/* Skip Intro */}
+      <button
+        type="button"
+        onClick={finish}
+        className="fixed right-3 top-[max(0.75rem,env(safe-area-inset-top))] z-20 inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/70 px-3.5 py-2 font-mono-cfg text-[11px] font-bold uppercase tracking-wider text-rice backdrop-blur-md transition-colors hover:border-flare hover:text-flare sm:right-5 sm:top-5 sm:px-4 sm:text-xs"
+      >
+        <span>Skip Intro</span>
+        <FastForward className="h-3.5 w-3.5" aria-hidden="true" />
+      </button>
     </div>
   );
 }

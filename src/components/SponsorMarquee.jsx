@@ -32,7 +32,7 @@ export function SponsorMarquee() {
           {[...PARTNER_LOGOS_ROW_1, ...PARTNER_LOGOS_ROW_1].map((logo, idx) => (
             <div
               key={`${logo.name}-${idx}`}
-              className="flex h-16 w-36 shrink-0 items-center justify-center rounded-lg bg-rice/95 px-4 py-2 shadow-md transition-transform hover:scale-105 sm:h-[72px] sm:w-44"
+              className="flex h-16 w-36 shrink-0 items-center justify-center rounded-xl border border-gold/20 bg-obsidian/70 px-4 py-2 shadow-[0_4px_20px_rgba(0,0,0,0.35)] backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-flare/55 sm:h-[72px] sm:w-44"
               title={logo.name}
             >
               <img
@@ -52,7 +52,7 @@ export function SponsorMarquee() {
           {[...PARTNER_LOGOS_ROW_2, ...PARTNER_LOGOS_ROW_2].map((logo, idx) => (
             <div
               key={`${logo.name}-${idx}`}
-              className="flex h-16 w-36 shrink-0 items-center justify-center rounded-lg bg-rice/95 px-4 py-2 shadow-md transition-transform hover:scale-105 sm:h-[72px] sm:w-44"
+              className="flex h-16 w-36 shrink-0 items-center justify-center rounded-xl border border-gold/20 bg-obsidian/70 px-4 py-2 shadow-[0_4px_20px_rgba(0,0,0,0.35)] backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-flare/55 sm:h-[72px] sm:w-44"
               title={logo.name}
             >
               <img

@@ -224,32 +224,49 @@ export function CinemaHero({ onRegister, onWatchReel }) {
           </div>
         </div>
 
-        {/* Bottom Glass Countdown Telemetry Bar */}
-        <div className="glass-cinema mt-10 grid max-w-xl grid-cols-4 gap-2 rounded-xl p-3 sm:gap-3 sm:p-4">
-          {time.map((t) => (
-            <div
-              key={t.label}
-              className="rounded-lg bg-eclipse/70 py-2.5 text-center sm:py-3"
-            >
-              <div className="font-mono-cfg text-2xl font-bold leading-none text-flare sm:text-3xl">
-                {t.value}
-              </div>
-              <div className="mt-1 font-mono-cfg text-[10px] font-bold tracking-[0.18em] text-silver">
-                {t.label}
-              </div>
-            </div>
-          ))}
+        {/* Naruto Shinobi Sealing Scroll Countdown */}
+        <div className="cinema-cut mt-10 max-w-xl border border-flare/45 bg-gradient-to-br from-[#1b1012]/90 via-[#241316]/88 to-[#121c19]/90 p-3.5 shadow-[0_0_32px_rgba(234,88,12,0.22)] backdrop-blur-xl sm:p-4">
+          <div className="mb-2.5 flex items-center justify-between px-1">
+            <span className="font-mono-cfg text-[10px] font-bold uppercase tracking-[0.22em] text-gold">
+              封印 • CHAKRA SEAL COUNTDOWN
+            </span>
+            <span className="font-kanji-cfg text-xs font-bold text-crimson">忍</span>
+          </div>
+          <div className="grid grid-cols-4 gap-2 sm:gap-3">
+            {time.map((t, idx) => {
+              const kanjiUnits = ['日', '時', '分', '秒'];
+              return (
+                <div
+                  key={t.label}
+                  className="relative overflow-hidden rounded-lg border border-gold/25 bg-eclipse/80 py-2.5 text-center shadow-inner sm:py-3"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="font-kanji-cfg pointer-events-none absolute right-1.5 top-1 text-[11px] font-bold text-flare/25"
+                  >
+                    {kanjiUnits[idx]}
+                  </span>
+                  <div className="font-mono-cfg text-2xl font-bold leading-none text-flare drop-shadow-[0_0_10px_rgba(255,159,28,0.45)] sm:text-3xl">
+                    {t.value}
+                  </div>
+                  <div className="mt-1 font-mono-cfg text-[10px] font-bold tracking-[0.18em] text-rice/80">
+                    {t.label}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
 
-      {/* Single Naruto character accent (desktop hero only — matches orange & chakra-blue palette) */}
+      {/* Naruto character accent (responsive on mobile & desktop) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-2 bottom-0 z-[5] hidden lg:block xl:right-10"
+        className="pointer-events-none absolute right-0 bottom-0 z-[5] block lg:right-2 xl:right-10"
         style={{ transform: `translate3d(0, ${scrollY * -0.14}px, 0)` }}
       >
         <div
-          className="absolute right-8 bottom-12 h-80 w-80 rounded-full opacity-30 blur-3xl"
+          className="absolute right-4 bottom-6 h-44 w-44 rounded-full opacity-25 blur-3xl lg:right-8 lg:bottom-12 lg:h-80 lg:w-80 lg:opacity-30"
           style={{
             background:
               'radial-gradient(circle at 65% 45%, rgba(56,189,248,0.65) 0%, rgba(255,159,28,0.38) 45%, transparent 72%)',
@@ -258,44 +275,10 @@ export function CinemaHero({ onRegister, onWatchReel }) {
         <img
           src={ASSETS.narutoHero}
           alt="Naruto Uzumaki"
-          className="animate-float-slow relative h-[430px] w-auto object-contain opacity-95 drop-shadow-[0_16px_40px_rgba(255,159,28,0.35)] xl:h-[520px]"
+          className="animate-float-slow relative h-[210px] w-auto object-contain opacity-45 drop-shadow-[0_16px_40px_rgba(255,159,28,0.35)] sm:h-[300px] sm:opacity-70 lg:h-[430px] lg:opacity-95 xl:h-[520px]"
         />
       </div>
 
-      {/* Clickable Glowing Blue Rasengan Energy Sphere Scroll Button */}
-      <button
-        type="button"
-        onClick={() => {
-          const next = document.getElementById('story') || document.querySelector('section:nth-of-type(2)');
-          if (next) next.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          else window.scrollBy({ top: window.innerHeight * 0.9, behavior: 'smooth' });
-        }}
-        aria-label="Scroll down to explore TECHATHON X 2.0"
-        className="group absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-1.5 rounded-full focus-visible:outline-2 focus-visible:outline-chakra sm:bottom-6"
-      >
-        <span className="relative flex h-14 w-14 items-center justify-center sm:h-16 sm:w-16">
-          {/* Outer pulsing chakra aura */}
-          <span
-            aria-hidden="true"
-            className="animate-rasengan-pulse absolute inset-0 rounded-full bg-chakra/50 blur-lg"
-          />
-          <span
-            aria-hidden="true"
-            className="animate-spin-ccw absolute -inset-1 rounded-full border border-dashed border-chakra/70"
-          />
-          {/* Core glowing blue Rasengan sphere */}
-          <span className="relative flex h-12 w-12 items-center justify-center rounded-full shadow-[0_0_24px_rgba(56,189,248,0.85),0_0_48px_rgba(56,189,248,0.45)] transition-transform duration-200 group-hover:scale-110 group-active:scale-95 sm:h-14 sm:w-14">
-            <img
-              src="/assets/rasengan.webp"
-              alt=""
-              className="animate-rasengan-spin h-full w-full object-contain brightness-110 drop-shadow-[0_0_12px_rgba(56,189,248,0.95)]"
-            />
-          </span>
-        </span>
-        <span className="font-mono-cfg text-[9px] font-bold uppercase tracking-[0.28em] text-chakra/90 drop-shadow-[0_0_6px_rgba(56,189,248,0.6)] transition-colors group-hover:text-rice">
-          SCROLL
-        </span>
-      </button>
     </section>
   );
 }

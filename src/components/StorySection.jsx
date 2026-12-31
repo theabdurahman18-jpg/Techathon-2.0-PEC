@@ -88,7 +88,7 @@ export function StorySection() {
             </p>
             <p className="mt-3 text-sm leading-relaxed text-silver sm:text-base">
               Just as shinobi squads combine unique strengths to conquer S-rank missions,
-              teams of 2 to 4 builders enter a 24-hour cinematic crucible to ideate,
+              teams of 2 to 3 builders enter a 24-hour cinematic crucible to ideate,
               architect, and deploy working technology solutions judged by industry leaders.
             </p>
 
@@ -113,7 +113,6 @@ export function StorySection() {
           <div className="grid grid-cols-2 gap-4 lg:col-span-5">
             <StatBlock target={24} label="Hours Non-Stop" active={inView} />
             <StatBlock target={6} suffix="+" label="Mission Domains" active={inView} />
-            <StatBlock target={17} suffix="+" label="Ecosystem Partners" active={inView} />
             <StatBlock target={30} suffix="K+" label="2026 Prize Legacy" active={inView} />
           </div>
         </div>

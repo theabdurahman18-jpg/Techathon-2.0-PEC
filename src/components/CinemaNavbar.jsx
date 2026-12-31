@@ -114,14 +114,15 @@ export function CinemaNavbar({ activeId, onNavigate, onReplayIntro }) {
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
               </button>
 
-              <button
-                type="button"
-                onClick={() => go('register')}
+              <a
+                href={EVENT_INFO.googleFormUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="btn-flare hidden min-h-[40px] items-center gap-1.5 rounded-full px-5 text-xs font-extrabold uppercase tracking-wider sm:inline-flex"
               >
                 <Flame className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Register</span>
-              </button>
+              </a>
 
               <button
                 type="button"
@@ -194,14 +195,16 @@ export function CinemaNavbar({ activeId, onNavigate, onReplayIntro }) {
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
               <span>Replay Intro</span>
             </button>
-            <button
-              type="button"
-              onClick={() => go('register')}
+            <a
+              href={EVENT_INFO.googleFormUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
               className="btn-flare flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full text-sm font-extrabold uppercase tracking-widest"
             >
               <Flame className="h-4 w-4" aria-hidden="true" />
               <span>Register Squad</span>
-            </button>
+            </a>
           </div>
         </div>
       )}

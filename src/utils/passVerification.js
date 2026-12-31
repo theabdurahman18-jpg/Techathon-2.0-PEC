@@ -70,6 +70,13 @@ const HEADER_ALIASES = {
     'payment status',
     'pass status',
   ],
+  teamCode: [
+    'team code',
+    'team_code',
+    'teamcode',
+    'code',
+    'pass id',
+  ],
 };
 
 const ELIGIBLE_VALUES = new Set([
@@ -313,13 +320,18 @@ export function verifyAgainstSheetRows(
     col.memberCount !== undefined && rowData[col.memberCount]
       ? String(rowData[col.memberCount]).trim()
       : String(memberCount || '4').trim();
+  const teamCodeOut =
+    col.teamCode !== undefined && rowData[col.teamCode]
+      ? String(rowData[col.teamCode]).trim()
+      : `TX2-${String(matchedRow.index).padStart(4, '0')}`;
 
   return {
     verified: true,
     eligible: true,
     message: 'Registration verified! Your official entry pass is unlocked.',
     record: {
-      passId: `TX2-${String(matchedRow.index).padStart(4, '0')}`,
+      passId: teamCodeOut,
+      teamCode: teamCodeOut,
       squadName: squadOut,
       leaderName: leaderOut,
       email: matchedEmail,
