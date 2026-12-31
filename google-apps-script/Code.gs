@@ -487,6 +487,7 @@ function sendRegistrationConfirmationOnSubmit(e) {
     "- Verify your team's registration details.\n" +
     '- Confirm your selected domain and team information.\n' +
     '- Generate your official hackathon entry pass.\n\n' +
+    'Squad Pass Studio (View & Download Entry Pass): https://techathon-2-0-pec.vercel.app/#squad-pass\n' +
     'Official Website: https://techathon-2-0-pec.vercel.app\n\n' +
     'Important Instructions\n\n' +
     '1. Verify that all team details are correct.\n' +
