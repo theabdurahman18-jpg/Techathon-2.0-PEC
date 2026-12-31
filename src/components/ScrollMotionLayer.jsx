@@ -10,6 +10,7 @@ export function ScrollMotionLayer() {
   const canvasRef = useRef(null);
 
   useEffect(() => {
+    if (window.innerWidth < 768) return undefined;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
@@ -103,7 +104,7 @@ export function ScrollMotionLayer() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[2] h-full w-full"
+      className="pointer-events-none fixed inset-0 z-[2] hidden h-full w-full md:block"
     />
   );
 }
