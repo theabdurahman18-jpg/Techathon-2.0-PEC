@@ -78,11 +78,16 @@ export function CinematicIntro({ onComplete }) {
       />
 
       {/* Mobile Top Branding */}
-      <div className="pointer-events-none absolute inset-x-0 top-16 z-10 flex flex-col items-center px-6 text-center md:hidden">
-        <span className="font-mono-cfg text-[10px] font-bold uppercase tracking-[0.28em] text-flare">
+      <div className="pointer-events-none absolute inset-x-0 top-14 z-10 flex flex-col items-center px-6 text-center md:hidden">
+        <img
+          src="/assets/pec-logo.png"
+          alt="Prathyusha Engineering College"
+          className="mb-1.5 h-10 w-auto object-contain drop-shadow-[0_2px_10px_rgba(255,107,26,0.35)]"
+        />
+        <span className="font-mono-cfg text-[10px] font-bold uppercase tracking-[0.24em] text-flare">
           Prathyusha Engineering College
         </span>
-        <h2 className="font-display-cfg mt-1 text-2xl font-black uppercase tracking-wider text-rice">
+        <h2 className="font-display-cfg mt-0.5 text-2xl font-black uppercase tracking-wider text-rice">
           TECHATHON <span className="text-flare">X 2.0</span>
         </h2>
       </div>
