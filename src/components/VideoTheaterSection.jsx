@@ -1,11 +1,68 @@
-import { useState } from 'react';
-import { Film } from 'lucide-react';
-import { VIDEO_REELS } from '../config/content';
+import { useEffect, useRef, useState } from 'react';
+import { Film, Music, Pause, Play } from 'lucide-react';
+import { ASSETS, VIDEO_REELS } from '../config/content';
 import { useInView } from '../hooks/useInView';
 
 export function VideoTheaterSection() {
   const [activeReel, setActiveReel] = useState(VIDEO_REELS[0]);
   const [ref, inView] = useInView();
+
+  // Subtle instrumental background music state (for Prathyusha Engineering College film only)
+  const audioRef = useRef(null);
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const [musicVolume, setMusicVolume] = useState(0.22);
+
+  const isCampusReel = Boolean(activeReel.useInstrumentalMusic);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.volume = musicVolume;
+  }, [musicVolume]);
+
+  // Automatically pause instrumental music when switching away from the campus film
+  useEffect(() => {
+    if (!isCampusReel && audioRef.current) {
+      audioRef.current.pause();
+      setMusicPlaying(false);
+    }
+  }, [isCampusReel]);
+
+  const toggleMusic = async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (musicPlaying) {
+      audio.pause();
+      setMusicPlaying(false);
+    } else {
+      try {
+        audio.volume = musicVolume;
+        await audio.play();
+        setMusicPlaying(true);
+      } catch {
+        setMusicPlaying(false);
+      }
+    }
+  };
+
+  const handleVideoPlay = async () => {
+    if (isCampusReel && audioRef.current && musicVolume > 0 && !musicPlaying) {
+      try {
+        audioRef.current.volume = musicVolume;
+        await audioRef.current.play();
+        setMusicPlaying(true);
+      } catch {
+        // Ignore autoplay restrictions
+      }
+    }
+  };
+
+  const handleVideoPause = () => {
+    if (isCampusReel && audioRef.current && musicPlaying) {
+      audioRef.current.pause();
+      setMusicPlaying(false);
+    }
+  };
 
   return (
     <section
@@ -50,9 +107,19 @@ export function VideoTheaterSection() {
                   controls
                   playsInline
                   webkit-playsinline="true"
-                  preload="metadata"
+                  muted={isCampusReel}
+                  preload="auto"
                   poster={activeReel.poster}
-                  className="h-full w-full transform-gpu object-cover"
+                  onPlay={handleVideoPlay}
+                  onPause={handleVideoPause}
+                  onEnded={handleVideoPause}
+                  onVolumeChange={(e) => {
+                    if (isCampusReel && (!e.currentTarget.muted || e.currentTarget.volume > 0)) {
+                      e.currentTarget.muted = true;
+                      e.currentTarget.volume = 0;
+                    }
+                  }}
+                  className={`h-full w-full transform-gpu object-cover ${isCampusReel ? 'campus-video-no-mute' : ''}`}
                 >
                   <source src={activeReel.src} type="video/mp4" />
                   Your browser does not support HTML5 video playback.
@@ -68,6 +135,48 @@ export function VideoTheaterSection() {
                   </h3>
                   <p className="text-xs text-silver sm:text-sm">{activeReel.subtitle}</p>
                 </div>
+
+                {/* Subtle Instrumental Music Controls (Campus section only — no Sound Off/Mute button shown) */}
+                {isCampusReel && (
+                  <div
+                    className="flex flex-wrap items-center gap-2 rounded-full border border-gold/30 bg-eclipse/90 px-3 py-1.5"
+                    aria-label="Campus instrumental background music controls"
+                  >
+                    <audio ref={audioRef} src={ASSETS.collegeMusic} loop preload="none" />
+                    <Music className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+                    <span className="hidden font-mono-cfg text-[10px] font-bold uppercase tracking-wider text-silver sm:inline">
+                      Ambient BGM
+                    </span>
+                    <button
+                      type="button"
+                      onClick={toggleMusic}
+                      aria-label={musicPlaying ? 'Pause background music' : 'Play background music'}
+                      className="inline-flex h-8 items-center gap-1.5 rounded-full bg-flare/15 px-3 font-mono-cfg text-[10px] font-bold uppercase tracking-wider text-flare transition-colors hover:bg-flare hover:text-eclipse"
+                    >
+                      {musicPlaying ? (
+                        <>
+                          <Pause className="h-3 w-3" aria-hidden="true" />
+                          <span>Pause</span>
+                        </>
+                      ) : (
+                        <>
+                          <Play className="h-3 w-3 fill-current" aria-hidden="true" />
+                          <span>Play</span>
+                        </>
+                      )}
+                    </button>
+                    <input
+                      type="range"
+                      min="0"
+                      max="0.6"
+                      step="0.02"
+                      value={musicVolume}
+                      onChange={(e) => setMusicVolume(parseFloat(e.target.value))}
+                      aria-label="Background music volume"
+                      className="h-1 w-16 cursor-pointer accent-[#FF9F1C]"
+                    />
+                  </div>
+                )}
               </div>
             </div>
           </div>

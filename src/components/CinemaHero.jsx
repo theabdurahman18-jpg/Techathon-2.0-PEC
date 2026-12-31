@@ -70,10 +70,7 @@ function FloatingEmbers() {
 
 export function CinemaHero({ onRegister, onWatchReel }) {
   const [time, setTime] = useState(getTimeLeft);
-  const heroRef = useRef(null);
-  const bgRef = useRef(null);
-  const contentRef = useRef(null);
-  const narutoRef = useRef(null);
+  const [scrollY, setScrollY] = useState(0);
 
   useEffect(() => {
     const id = window.setInterval(() => setTime(getTimeLeft()), 1000);
@@ -83,34 +80,16 @@ export function CinemaHero({ onRegister, onWatchReel }) {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     let raf = 0;
-
-    const applyParallax = () => {
-      raf = 0;
-      const maxScroll = heroRef.current ? heroRef.current.offsetHeight : window.innerHeight;
-      const y = Math.min(maxScroll, Math.max(0, window.scrollY));
-
-      if (bgRef.current) {
-        bgRef.current.style.transform = `translate3d(0, ${y * 0.28}px, 0) scale(${1.04 + y * 0.00025})`;
-      }
-      if (contentRef.current) {
-        contentRef.current.style.transform = `translate3d(0, ${y * -0.08}px, 0)`;
-      }
-      if (narutoRef.current) {
-        narutoRef.current.style.transform = `translate3d(0, ${y * -0.14}px, 0)`;
-      }
-    };
-
     const onScroll = () => {
       if (raf) return;
-      raf = window.requestAnimationFrame(applyParallax);
+      raf = window.requestAnimationFrame(() => {
+        setScrollY(Math.min(400, window.scrollY));
+        raf = 0;
+      });
     };
-
-    applyParallax();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
       if (raf) window.cancelAnimationFrame(raf);
     };
   }, []);
@@ -118,16 +97,15 @@ export function CinemaHero({ onRegister, onWatchReel }) {
   return (
     <section
       id="home"
-      ref={heroRef}
-      className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden pt-32 pb-20 sm:justify-center sm:pt-36 sm:pb-24"
+      className="relative flex min-h-[100svh] flex-col justify-end overflow-x-clip pt-32 pb-20 sm:justify-center sm:pt-36 sm:pb-24"
     >
-      {/* Full-bleed responsive backdrop with smooth scroll parallax */}
+      {/* Full-bleed Hidden Leaf Village backdrop with scroll parallax */}
       <div
-        ref={bgRef}
         aria-hidden="true"
-        className="responsive-site-bg pointer-events-none absolute -inset-y-16 inset-x-0 will-change-transform"
+        className="absolute inset-0 bg-cover bg-center will-change-transform"
         style={{
-          transform: 'translate3d(0, 0, 0) scale(1.04)',
+          backgroundImage: "url('/assets/bg-konoha-village.jpg')",
+          transform: `translate3d(0, ${scrollY * 0.28}px, 0) scale(${1.04 + scrollY * 0.00025})`,
         }}
       />
 
@@ -162,38 +140,46 @@ export function CinemaHero({ onRegister, onWatchReel }) {
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6">
         <div
-          ref={contentRef}
           className="max-w-3xl will-change-transform"
-          style={{ transform: 'translate3d(0, 0, 0)' }}
+          style={{ transform: `translate3d(0, ${scrollY * -0.08}px, 0)` }}
         >
-          {/* 1. Prathyusha Engineering College, 2. College Logo, 3. Department, 4. Live Beacon Pill */}
-          <div className="flex flex-col items-start">
-            <p className="text-base font-extrabold uppercase leading-tight tracking-[0.09em] text-white drop-shadow-[0_2px_12px_rgba(245,158,11,0.6)] sm:text-xl md:text-2xl">
-              {EVENT_INFO.college}
-            </p>
+          {/* Chapter 1 Eyebrow & Live Beacon Pill */}
+          <div className="mb-2.5">
+            <span className="font-mono-cfg text-xs font-bold uppercase tracking-[0.22em] text-flare">
+              CHAPTER 1 // THE HIDDEN LEAF
+            </span>
+          </div>
+          <div className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-flare/50 bg-eclipse/75 px-4 py-1.5 backdrop-blur-md">
+            <span className="relative flex h-2.5 w-2.5 shrink-0">
+              <span className="animate-pulse-beacon absolute inline-flex h-full w-full rounded-full bg-flare" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-flare" />
+            </span>
+            <span className="font-mono-cfg text-[10px] font-bold uppercase tracking-[0.16em] text-rice sm:text-xs">
+              THE GATES ARE OPEN • REGISTRATIONS LIVE
+            </span>
+          </div>
+
+          {/* College lockup */}
+          <div className="mt-5 flex items-center gap-3.5 sm:gap-4">
             <img
               src={ASSETS.pecLogo}
               alt={EVENT_INFO.college}
-              width="80"
-              height="80"
-              className="mt-3 h-16 w-16 shrink-0 rounded-full border-2 border-gold/65 bg-white p-0.5 shadow-[0_0_24px_rgba(245,158,11,0.42)] sm:h-20 sm:w-20"
+              width="56"
+              height="56"
+              className="h-12 w-12 shrink-0 rounded-full bg-rice p-0.5 shadow-[0_0_18px_rgba(245,158,11,0.35)] sm:h-14 sm:w-14"
             />
-            <p className="mt-3 inline-block rounded-md border border-flare/50 bg-flare/20 px-2.5 py-0.5 text-xs font-bold uppercase tracking-[0.08em] text-[#FDE68A] shadow-[0_0_16px_rgba(234,88,12,0.28)] sm:text-sm md:text-[15px]">
-              {EVENT_INFO.department}
-            </p>
-            <div className="mt-4 inline-flex max-w-full items-center gap-2.5 rounded-full border border-flare/50 bg-eclipse/75 px-4 py-1.5 backdrop-blur-md">
-              <span className="relative flex h-2.5 w-2.5 shrink-0">
-                <span className="animate-pulse-beacon absolute inline-flex h-full w-full rounded-full bg-flare" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-flare" />
-              </span>
-              <span className="font-mono-cfg text-[10px] font-bold uppercase tracking-[0.16em] text-rice sm:text-xs">
-                THE GATES ARE OPEN • REGISTRATIONS LIVE
-              </span>
+            <div className="min-w-0">
+              <p className="text-base font-extrabold uppercase leading-tight tracking-[0.09em] text-white drop-shadow-[0_2px_12px_rgba(245,158,11,0.6)] sm:text-xl md:text-2xl">
+                {EVENT_INFO.college}
+              </p>
+              <p className="mt-1.5 inline-block rounded-md border border-flare/50 bg-flare/20 px-2.5 py-0.5 text-xs font-bold uppercase tracking-[0.08em] text-[#FDE68A] shadow-[0_0_16px_rgba(234,88,12,0.28)] sm:text-sm md:text-[15px]">
+                {EVENT_INFO.department}
+              </p>
             </div>
           </div>
 
           {/* Front Page Scroll Logo */}
-          <h1 className="mt-5">
+          <h1 className="mt-4">
             <span className="sr-only">TECHATHON X 2.0</span>
             <img
               src={ASSETS.techathonLogo}
@@ -272,10 +258,9 @@ export function CinemaHero({ onRegister, onWatchReel }) {
 
       {/* Naruto character accent (responsive on mobile & desktop) */}
       <div
-        ref={narutoRef}
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 bottom-0 z-[5] block will-change-transform lg:right-2 xl:right-10"
-        style={{ transform: 'translate3d(0, 0, 0)' }}
+        className="pointer-events-none absolute right-0 bottom-0 z-[5] block lg:right-2 xl:right-10"
+        style={{ transform: `translate3d(0, ${scrollY * -0.14}px, 0)` }}
       >
         <div
           className="absolute right-4 bottom-6 h-44 w-44 rounded-full opacity-25 blur-3xl lg:right-8 lg:bottom-12 lg:h-80 lg:w-80 lg:opacity-30"

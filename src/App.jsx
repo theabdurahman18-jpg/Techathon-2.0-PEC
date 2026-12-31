@@ -92,10 +92,11 @@ export default function App() {
 
   return (
     <div className="bg-tech-cosmos relative min-h-screen w-full overflow-x-clip text-rice">
-      {/* Persistent lighter Hidden Leaf Village / mobile Naruto backdrop */}
+      {/* Persistent lighter Hidden Leaf Village backdrop */}
       <div
         aria-hidden="true"
-        className="responsive-site-bg pointer-events-none fixed inset-0 z-0 opacity-65 md:opacity-50"
+        className="pointer-events-none fixed inset-0 z-0 bg-[length:100%_auto] bg-top bg-no-repeat opacity-65 md:bg-cover md:bg-center md:opacity-50"
+        style={{ backgroundImage: "url('/assets/bg-konoha-village.jpg')" }}
       />
       <div
         aria-hidden="true"
