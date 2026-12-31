@@ -342,7 +342,7 @@ function getDomainAbbreviation(domain) {
   if (!d) return 'GEN';
   if (d.indexOf('artificial intelligence') !== -1 || d === 'ai') return 'AI';
   if (d.indexOf('ar / vr') !== -1 || d.indexOf('ar/vr') !== -1 || d === 'arvr') return 'ARVR';
-  if (d.indexOf('sustainab') !== -1) return 'SUS';
+  if (d.indexOf('sustainab') !== -1) return 'SB';
   if (d.indexOf('fintech') !== -1 || d.indexOf('fin-tech') !== -1) return 'FT';
   if (d.indexOf('open innovation') !== -1) return 'OI';
   if (d.indexOf('cyber') !== -1) return 'CS';
@@ -447,7 +447,12 @@ function sendRegistrationConfirmationOnSubmit(e) {
 
   var recipients = [];
   for (var j = 0; j < scanLimit; j++) {
-    if (HEADER_ALIASES.email.indexOf(normalizedHeaders[j]) !== -1) {
+    var hdr = normalizedHeaders[j];
+    if (
+      HEADER_ALIASES.email.indexOf(hdr) !== -1 ||
+      hdr.indexOf('email') !== -1 ||
+      hdr.indexOf('e-mail') !== -1
+    ) {
       var addr = String(rowValues[j] || '').trim();
       if (addr && addr.indexOf('@') !== -1 && recipients.indexOf(addr.toLowerCase()) === -1) {
         recipients.push(addr.toLowerCase());
@@ -455,9 +460,23 @@ function sendRegistrationConfirmationOnSubmit(e) {
     }
   }
 
-  if (recipients.length === 0) return;
-
   var col = buildColumnMap(headers);
+  if (recipients.length === 0 && col.email !== undefined) {
+    var fallbackAddr = String(rowValues[col.email] || '').trim();
+    if (fallbackAddr && fallbackAddr.indexOf('@') !== -1) {
+      recipients.push(fallbackAddr.toLowerCase());
+    }
+  }
+  if (recipients.length === 0) {
+    for (var k = 0; k < rowValues.length; k++) {
+      var anyAddr = String(rowValues[k] || '').trim();
+      if (anyAddr && anyAddr.indexOf('@') !== -1) {
+        recipients.push(anyAddr.toLowerCase());
+        break;
+      }
+    }
+  }
+
   var squadName =
     col.squadName !== undefined && rowValues[col.squadName]
       ? String(rowValues[col.squadName]).trim()
@@ -472,6 +491,11 @@ function sendRegistrationConfirmationOnSubmit(e) {
       : 'Selected Domain';
   var rowIndex = e && e.range ? e.range.getRow() : sheet.getLastRow();
   var teamCode = getOrAssignTeamCode(sheet, rowIndex, domain);
+
+  if (recipients.length === 0) {
+    Logger.log('sendRegistrationConfirmationOnSubmit: No recipient email found for row ' + rowIndex);
+    return;
+  }
   var primaryEmail = recipients[0];
   var passUrl =
     'https://techathon-2-0-pec.vercel.app/?squad=' +

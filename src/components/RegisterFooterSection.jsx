@@ -53,15 +53,18 @@ function downloadPassPng({ squadName, leaderName, domain, memberCount, passId })
   ctx.lineWidth = 2;
   ctx.strokeRect(32, 38, 896, 468);
 
+  ctx.fillStyle = '#38BDF8';
+  ctx.font = 'bold 16px monospace';
+  ctx.fillText('KONOHA ECLIPSE // VERIFIED ENTRY PASS', 66, 86);
   ctx.fillStyle = '#FF9F1C';
-  ctx.font = 'bold 18px monospace';
-  ctx.fillText(`KONOHA ECLIPSE // VERIFIED ENTRY PASS • ${passId}`, 66, 98);
+  ctx.font = 'bold 26px monospace';
+  ctx.fillText(`TEAM CODE: ${passId}`, 66, 118);
   ctx.fillStyle = '#F8F4EC';
-  ctx.font = 'bold 58px sans-serif';
-  ctx.fillText('TECHATHON X 2.0', 66, 162);
+  ctx.font = 'bold 54px sans-serif';
+  ctx.fillText('TECHATHON X 2.0', 66, 174);
   ctx.fillStyle = '#A3B0C2';
   ctx.font = '19px sans-serif';
-  ctx.fillText('FEB 25 & 26, 2027  •  PRATHYUSHA ENGINEERING COLLEGE', 66, 202);
+  ctx.fillText('FEB 25 & 26, 2027  •  PRATHYUSHA ENGINEERING COLLEGE', 66, 210);
 
   ctx.fillStyle = '#DC2626';
   ctx.font = 'bold 15px monospace';
@@ -572,7 +575,7 @@ export function RegisterFooterSection({
                             leaderName: verification.record.leaderName,
                             domain: verification.record.domain || passDomain,
                             memberCount: verification.record.memberCount || memberCount,
-                            passId: verification.record.passId,
+                            passId: verification.record.teamCode || verification.record.passId,
                           })
                         }
                         className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full border border-chakra/60 bg-chakra/20 text-xs font-extrabold uppercase tracking-wider text-rice transition-colors hover:bg-chakra/30"
@@ -596,7 +599,10 @@ export function RegisterFooterSection({
                           <ShinobiEclipseMark className="h-12 w-auto shrink-0" />
                           <div>
                             <div className="font-mono-cfg text-[10px] font-bold uppercase tracking-[0.2em] text-chakra">
-                              VERIFIED ENTRY PASS • {verification.record.passId}
+                              VERIFIED ENTRY PASS
+                            </div>
+                            <div className="mt-1 inline-block rounded-md border border-flare/50 bg-flare/15 px-2.5 py-0.5 font-mono-cfg text-sm font-extrabold tracking-[0.14em] text-flare sm:text-base">
+                              TEAM CODE: {verification.record.teamCode || verification.record.passId}
                             </div>
                           </div>
                         </div>
