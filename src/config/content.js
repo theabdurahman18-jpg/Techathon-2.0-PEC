@@ -34,7 +34,7 @@ export const EVENT_INFO = {
   contactEmail: '',
   whatsappGroupUrl: 'https://chat.whatsapp.com/JsjLzazLOwAHy8Qkf3Hyx9?s=sh&p=a&iam=2',
   instagramUrl: 'https://www.instagram.com/techathonx_2.0?utm_source=qr&evlk=MjM2c29yN3RyenY0',
-  registrationFee: '₹400 per Team',
+  registrationFee: '₹400 per team (External) / ₹300 per team (Internal)',
   registrationDeadline: 'Will Be Announced Soon',
   googleFormUrl:
     'https://docs.google.com/forms/d/e/1FAIpQLSfsMrDkbu2yRgmGx0qnN9wTh-Tr-XuV-_Tr7_dxS4BNyqw9ow/viewform?usp=header',
@@ -331,7 +331,7 @@ export const GUILD_MEMBERS = {
 };
 
 export const RULES = [
-  { code: 'I', title: 'Squad Size', text: 'Each squad must strictly consist of 2 to 3 members, including the Squad Leader. One participant per squad.' },
+  { code: 'I', title: 'Squad Size', text: 'Each squad must strictly consist of 2 to 4 members, including the Squad Leader. One participant per squad.' },
   { code: 'II', title: 'Eligibility & ID', text: 'Open to undergraduate and postgraduate students across India (final rules will be announced in the official brochure). Valid college ID card is mandatory.' },
   { code: 'III', title: 'Problem Statements', text: 'Official problem statements are revealed at event commencement across all six mission domains.' },
   { code: 'IV', title: 'Originality', text: 'All prototypes must be built during the 24-hour window. Open-source libraries are allowed with credit. Plagiarism results in disqualification.' },
