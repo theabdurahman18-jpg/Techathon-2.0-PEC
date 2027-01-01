@@ -199,22 +199,26 @@ export function CinemaHero({ onRegister, onWatchReel }) {
               </div>
             </div>
 
-            {/* Tablet & Desktop layout (unchanged) */}
+            {/* Tablet & Desktop layout */}
             <div className="hidden flex-col items-start md:flex">
-              <p className="text-base font-extrabold uppercase leading-tight tracking-[0.09em] text-white drop-shadow-[0_2px_12px_rgba(245,158,11,0.6)] sm:text-xl md:text-2xl">
-                {EVENT_INFO.college}
-              </p>
-              <p className="mt-1 text-xs font-semibold tracking-[0.08em] text-[#FDE68A]/90 sm:text-sm">
-                (An Autonomous Institution)
-              </p>
-              <img
-                src={ASSETS.pecLogo}
-                alt={EVENT_INFO.college}
-                width="56"
-                height="56"
-                decoding="async"
-                className="mt-3 h-12 w-12 shrink-0 rounded-full bg-rice p-0.5 shadow-[0_0_18px_rgba(245,158,11,0.35)] sm:h-14 sm:w-14"
-              />
+              <div className="flex items-center gap-3.5">
+                <img
+                  src={ASSETS.pecLogo}
+                  alt={EVENT_INFO.college}
+                  width="56"
+                  height="56"
+                  decoding="async"
+                  className="h-12 w-12 shrink-0 rounded-full bg-rice p-0.5 shadow-[0_0_18px_rgba(245,158,11,0.35)] sm:h-14 sm:w-14"
+                />
+                <div>
+                  <p className="text-base font-extrabold uppercase leading-tight tracking-[0.09em] text-white drop-shadow-[0_2px_12px_rgba(245,158,11,0.6)] sm:text-xl md:text-2xl">
+                    {EVENT_INFO.college}
+                  </p>
+                  <p className="mt-1 text-xs font-semibold tracking-[0.08em] text-[#FDE68A]/90 sm:text-sm">
+                    (An Autonomous Institution)
+                  </p>
+                </div>
+              </div>
               <p className="mt-3 inline-block rounded-md border border-flare/50 bg-flare/20 px-2.5 py-0.5 text-xs font-bold uppercase tracking-[0.08em] text-[#FDE68A] shadow-[0_0_16px_rgba(234,88,12,0.28)] sm:text-sm md:text-[15px]">
                 {EVENT_INFO.department}
               </p>

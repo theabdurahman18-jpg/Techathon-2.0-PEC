@@ -102,6 +102,9 @@ export function CinematicIntro({ onComplete }) {
         <span className="font-mono-cfg text-sm font-extrabold uppercase tracking-[0.18em] text-flare sm:text-base">
           Prathyusha Engineering College
         </span>
+        <span className="mt-0.5 font-mono-cfg text-[11px] font-semibold tracking-[0.12em] text-[#FDE68A]/90">
+          (An Autonomous Institution)
+        </span>
         <img
           src="/assets/techathon-logo.png"
           alt="TECHATHON X 2.0"
