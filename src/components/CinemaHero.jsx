@@ -183,6 +183,9 @@ export function CinemaHero({ onRegister, onWatchReel }) {
                   <p className="text-[14px] font-extrabold uppercase leading-snug tracking-[0.07em] text-white drop-shadow-[0_2px_12px_rgba(245,158,11,0.55)]">
                     {EVENT_INFO.college}
                   </p>
+                  <p className="mt-0.5 text-[11px] font-semibold tracking-[0.08em] text-[#FDE68A]/90">
+                    (An Autonomous Institution)
+                  </p>
                   <div
                     aria-hidden="true"
                     className="mx-auto mt-1.5 h-[1px] w-full bg-gradient-to-r from-transparent via-gold/75 to-transparent"
@@ -200,6 +203,9 @@ export function CinemaHero({ onRegister, onWatchReel }) {
             <div className="hidden flex-col items-start md:flex">
               <p className="text-base font-extrabold uppercase leading-tight tracking-[0.09em] text-white drop-shadow-[0_2px_12px_rgba(245,158,11,0.6)] sm:text-xl md:text-2xl">
                 {EVENT_INFO.college}
+              </p>
+              <p className="mt-1 text-xs font-semibold tracking-[0.08em] text-[#FDE68A]/90 sm:text-sm">
+                (An Autonomous Institution)
               </p>
               <img
                 src={ASSETS.pecLogo}
